@@ -577,3 +577,113 @@
 @media (max-width: 480px) {
   .admin-stats { grid-template-columns: 1fr; }
 }
+
+/* ========== ADMIN MODAL & FORMS ========== */
+.admin-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 28, 26, 0.65);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  animation: fadeIn var(--duration-fast) var(--ease-out) both;
+}
+
+.admin-modal {
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  width: 95%;
+  max-width: 750px;
+  max-height: 90vh;
+  box-shadow: var(--shadow-xl);
+  border: 1px solid var(--cream-dark);
+  animation: fadeInUp var(--duration-md) var(--ease-out) both;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-modal__header {
+  padding: var(--space-lg) var(--space-xl);
+  border-bottom: 1px solid var(--cream-dark);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.admin-modal__title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--charcoal);
+  font-weight: 600;
+}
+
+.admin-modal__close {
+  background: none;
+  border: none;
+  color: var(--warm-gray);
+  cursor: pointer;
+  display: flex;
+  padding: 4px;
+  border-radius: 50%;
+  transition: background-color var(--duration-fast);
+}
+
+.admin-modal__close:hover {
+  background-color: var(--cream);
+  color: var(--charcoal);
+}
+
+.admin-modal__body {
+  padding: var(--space-xl);
+  overflow-y: auto;
+  flex: 1;
+}
+
+.admin-modal__footer {
+  padding: var(--space-lg) var(--space-xl);
+  border-top: 1px solid var(--cream-dark);
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-md);
+  background: #FAF9F6;
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+}
+
+/* Forms layout */
+.admin-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-md);
+}
+
+@media (max-width: 600px) {
+  .admin-form-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+}
+
+.admin-checkbox-group {
+  display: flex;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+  padding: var(--space-xs) 0;
+}
+
+.admin-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: 0.875rem;
+  color: var(--charcoal-lt);
+  cursor: pointer;
+}
+
+.admin-checkbox-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--gold);
+}

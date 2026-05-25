@@ -1,6 +1,6 @@
 // Sample data for AKAAR Premium Indian Fashion Designer Studio
 
-export const products = [
+const rawProducts = [
   {
     id: 1,
     name: 'Ivory Zardozi Bridal Lehenga',
@@ -311,7 +311,7 @@ export const products = [
   },
 ];
 
-export const collections = [
+const rawCollections = [
   // Group: Bridal & Couture Edit
   {
     id: 1,
@@ -541,7 +541,7 @@ export const collections = [
   }
 ];
 
-export const blogs = [
+const rawBlogs = [
   {
     id: 1,
     title: 'Styling Outfits & Jewellery: The Complete Art of Coordination',
@@ -661,3 +661,28 @@ export const formatPrice = (price) => {
 export const getDiscount = (price, originalPrice) => {
   return Math.round((1 - price / originalPrice) * 100);
 };
+
+// LocalStorage Sync Logic for persistent admin edits
+if (typeof window !== 'undefined') {
+  if (!localStorage.getItem('akaar_products')) {
+    localStorage.setItem('akaar_products', JSON.stringify(rawProducts));
+  }
+  if (!localStorage.getItem('akaar_collections')) {
+    localStorage.setItem('akaar_collections', JSON.stringify(rawCollections));
+  }
+  if (!localStorage.getItem('akaar_blogs')) {
+    localStorage.setItem('akaar_blogs', JSON.stringify(rawBlogs));
+  }
+}
+
+export const products = typeof window !== 'undefined' && localStorage.getItem('akaar_products')
+  ? JSON.parse(localStorage.getItem('akaar_products'))
+  : rawProducts;
+
+export const collections = typeof window !== 'undefined' && localStorage.getItem('akaar_collections')
+  ? JSON.parse(localStorage.getItem('akaar_collections'))
+  : rawCollections;
+
+export const blogs = typeof window !== 'undefined' && localStorage.getItem('akaar_blogs')
+  ? JSON.parse(localStorage.getItem('akaar_blogs'))
+  : rawBlogs;
