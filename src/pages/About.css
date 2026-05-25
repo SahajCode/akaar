@@ -1,0 +1,140 @@
+.about-page {
+  background-color: var(--color-ivory);
+  min-height: 100vh;
+  padding-bottom: 3rem;
+}
+
+/* Group sections grids */
+.about-section-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: var(--space-4xl);
+  align-items: center;
+}
+
+.about-section-grid--reverse {
+  grid-template-columns: 0.9fr 1.1fr;
+}
+
+.about-section-grid--reverse .about-section-text {
+  order: 2;
+}
+
+.about-section-grid--reverse .about-section-img-wrap {
+  order: 1;
+}
+
+.about-section-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.about-section-text .heading-lg {
+  color: var(--color-maroon);
+}
+
+.about-section-text .body-lg {
+  color: var(--color-charcoal-lt);
+}
+
+.about-section-img-wrap {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(201, 168, 76, 0.15);
+  background-color: var(--color-cream);
+}
+
+.about-section-img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.about-section-img-wrap:hover .about-section-img {
+  transform: scale(1.03);
+}
+
+/* Background Sections */
+.about-philosophy-section,
+.about-celeb-section {
+  background-color: var(--color-cream);
+  border-top: 1px solid rgba(201, 168, 76, 0.15);
+  border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+  padding: 5rem 0;
+}
+
+/* Celebrity Cards Grid */
+.celeb-badges-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.celeb-badge-card {
+  background-color: var(--color-ivory);
+  border: 1px solid rgba(201, 168, 76, 0.25);
+  padding: 2.5rem 1.5rem;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 10px 20px rgba(107, 26, 42, 0.03);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.celeb-badge-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-gold);
+}
+
+.celeb-badge-card__icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--color-cream);
+  color: var(--color-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.celeb-badge-card h3 {
+  font-family: var(--font-primary);
+  color: var(--color-maroon);
+  font-weight: 500;
+}
+
+.celeb-badge-card p {
+  color: var(--color-warm-gray);
+  line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 990px) {
+  .about-section-grid,
+  .about-section-grid--reverse {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  
+  .about-section-grid--reverse .about-section-text {
+    order: 1;
+  }
+
+  .about-section-grid--reverse .about-section-img-wrap {
+    order: 2;
+  }
+
+  .celeb-badges-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    max-width: 500px;
+    margin: 2rem auto 0;
+  }
+
+  .about-philosophy-section,
+  .about-celeb-section {
+    padding: 3.5rem 0;
+  }
+}
