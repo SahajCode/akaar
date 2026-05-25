@@ -29,6 +29,10 @@ const footerLinks = {
 };
 
 export default function Footer() {
+  const settings = typeof window !== 'undefined' && localStorage.getItem('akaar_settings')
+    ? JSON.parse(localStorage.getItem('akaar_settings'))
+    : { whatsapp: '919063843137', email: 'hello@akaar.in' };
+
   return (
     <footer className="footer">
       {/* Top ornament */}
@@ -84,11 +88,11 @@ export default function Footer() {
                 </div>
                 <div className="footer__contact-item">
                   <Phone size={14} />
-                  <span>+91 XXXXXXXXXX</span>
+                  <span>+{settings.whatsapp}</span>
                 </div>
                 <div className="footer__contact-item">
                   <Mail size={14} />
-                  <span>hello@akaar.in</span>
+                  <span>{settings.email}</span>
                 </div>
               </div>
             </div>
@@ -111,7 +115,14 @@ export default function Footer() {
               <ul className="footer__links">
                 {footerLinks.help.map(l => (
                   <li key={l.href}>
-                    <a href={l.href} className="footer__link">{l.label}</a>
+                    <a 
+                      href={l.label === 'WhatsApp Support' ? `https://wa.me/${settings.whatsapp}` : l.href} 
+                      className="footer__link"
+                      target={l.label === 'WhatsApp Support' ? '_blank' : undefined}
+                      rel={l.label === 'WhatsApp Support' ? 'noopener noreferrer' : undefined}
+                    >
+                      {l.label}
+                    </a>
                   </li>
                 ))}
               </ul>

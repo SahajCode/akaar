@@ -19,7 +19,8 @@ export default function CustomStudio() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const studioWhatsAppNumber = '919063843137';
+    const settings = JSON.parse(localStorage.getItem('akaar_settings')) || { whatsapp: '919063843137' };
+    const studioWhatsAppNumber = settings.whatsapp;
     const message = `Hi AKAAR Studio! I would like to book a Custom Couture Consultation.
     
 *Details:*

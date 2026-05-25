@@ -72,6 +72,10 @@ export default function ProductDetail() {
     setZoomStyle({});
   };
 
+  const settings = typeof window !== 'undefined' && localStorage.getItem('akaar_settings')
+    ? JSON.parse(localStorage.getItem('akaar_settings'))
+    : { whatsapp: '919063843137' };
+
   const waMsg = encodeURIComponent(
     `Hi AKAAR! I'm interested in: ${product.name} (SKU: ${product.sku})${selectedSize ? `, Size: ${selectedSize}` : ''}. Please share more details.`
   );
@@ -241,7 +245,7 @@ export default function ProductDetail() {
           {/* CTA buttons */}
           <div className="pdp__ctas">
             <a
-              href={`https://wa.me/919063843137?text=${waMsg}`}
+              href={`https://wa.me/${settings.whatsapp}?text=${waMsg}`}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-whatsapp btn-lg pdp__cta-btn"
@@ -303,7 +307,7 @@ export default function ProductDetail() {
                     <div className="complete-look-card__actions mt-md">
                       <Link to={`/products/${item.slug}`} className="btn btn-outline btn-sm">View Details</Link>
                       <a
-                        href={`https://wa.me/919063843137?text=${encodeURIComponent(`Hi AKAAR Studio! I am looking to styled-pair the: "${product.name}" with the matching "${item.name}". Please help.`)}`}
+                        href={`https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(`Hi AKAAR Studio! I am looking to styled-pair the: "${product.name}" with the matching "${item.name}". Please help.`)}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn btn-gold btn-sm"

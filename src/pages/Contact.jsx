@@ -2,6 +2,11 @@ import { MessageCircle, MapPin, Phone, Mail } from 'lucide-react';
 import './Contact.css';
 
 export default function Contact() {
+  const settings = JSON.parse(localStorage.getItem('akaar_settings')) || { 
+    whatsapp: '919063843137', 
+    email: 'hello@akaar.in' 
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
     const form = e.target;
@@ -9,7 +14,7 @@ export default function Contact() {
     const product = form.product.value;
     const message = form.message.value;
     const wa = encodeURIComponent(`Hi AKAAR! My name is ${name}.\n\nProduct/Enquiry: ${product}\n\nMessage: ${message}`);
-    window.open(`https://wa.me/919063843137?text=${wa}`, '_blank');
+    window.open(`https://wa.me/${settings.whatsapp}?text=${wa}`, '_blank');
   };
 
   return (
@@ -63,7 +68,7 @@ export default function Contact() {
                 <div className="contact-detail__icon"><MessageCircle size={20} /></div>
                 <div>
                   <p className="contact-detail__label">WhatsApp</p>
-                  <a href="https://wa.me/919063843137" target="_blank" rel="noopener noreferrer" className="contact-detail__val">+91 90638 43137</a>
+                  <a href={`https://wa.me/${settings.whatsapp}`} target="_blank" rel="noopener noreferrer" className="contact-detail__val">+{settings.whatsapp}</a>
                 </div>
               </div>
 
@@ -71,7 +76,7 @@ export default function Contact() {
                 <div className="contact-detail__icon"><Mail size={20} /></div>
                 <div>
                   <p className="contact-detail__label">Email</p>
-                  <a href="mailto:hello@akaar.in" className="contact-detail__val">hello@akaar.in</a>
+                  <a href={`mailto:${settings.email}`} className="contact-detail__val">{settings.email}</a>
                 </div>
               </div>
 
@@ -79,7 +84,7 @@ export default function Contact() {
                 <div className="contact-detail__icon"><Phone size={20} /></div>
                 <div>
                   <p className="contact-detail__label">Phone</p>
-                  <a href="tel:+919063843137" className="contact-detail__val">+91 90638 43137</a>
+                  <a href={`tel:+${settings.whatsapp}`} className="contact-detail__val">+{settings.whatsapp}</a>
                 </div>
               </div>
 

@@ -15,7 +15,11 @@ import Admin from './pages/admin/Admin';
 import Jewellery from './pages/Jewellery';
 import CustomStudio from './pages/CustomStudio';
 
-const WA_NUMBER = '919063843137';
+const settings = typeof window !== 'undefined' && localStorage.getItem('akaar_settings')
+  ? JSON.parse(localStorage.getItem('akaar_settings'))
+  : { whatsapp: '919063843137' };
+
+const WA_NUMBER = settings.whatsapp;
 const WA_MSG    = encodeURIComponent('Hi AKAAR! I would like to enquire about a piece.');
 
 function WhatsAppFAB() {
