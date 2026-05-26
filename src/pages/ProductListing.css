@@ -1,5 +1,5 @@
 .plp {
-  padding-top: calc(var(--nav-height) + 2.5rem);
+  padding-top: 1.5rem;
   min-height: 100vh;
 }
 
@@ -9,7 +9,7 @@
   gap: var(--space-sm);
   font-size: 0.8125rem;
   color: var(--warm-gray);
-  padding: var(--space-md) var(--space-xl);
+  padding: 0.5rem var(--space-xl);
 }
 
 .plp__breadcrumb a { color: var(--warm-gray); text-decoration: none; }

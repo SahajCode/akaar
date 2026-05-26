@@ -1,23 +1,66 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { collections } from '../data/products';
 import './Collections.css';
 
-const tabs = [
-  { id: 'all', name: 'All Lines' },
-  { id: 'bridal', name: 'Bridal & Couture' },
-  { id: 'festive', name: 'Festive & Pret' },
-  { id: 'jewellery', name: 'Jewellery & Accessories' },
-  { id: 'bespoke', name: 'Studio & Co-Ed' }
-];
+import { siteTexts } from '../data/products';
+import './Collections.css';
 
 export default function Collections() {
-  const [activeTab, setActiveTab] = useState('all');
-
-  const filtered = activeTab === 'all'
-    ? collections
-    : collections.filter(c => c.group === activeTab);
-
+  const mainCollections = siteTexts.mainCollections || [
+    {
+      id: 'sig',
+      name: 'Signature AKAAR Collection',
+      tagline: 'Handwoven heritage and bespoke tailoring',
+      image: '/hero-banner-1.png',
+      season: 'Signature Line',
+      link: '/products',
+      productCount: 42
+    },
+    {
+      id: 'bridal',
+      name: 'Bridal Collection',
+      tagline: 'Ornate gold thread zardozi and raw silk vows',
+      image: '/product-lehenga.png',
+      season: 'Bridal Couture',
+      link: '/products?collection=bridal-couture',
+      productCount: 24
+    },
+    {
+      id: 'jewel',
+      name: 'Designer Jewellery',
+      tagline: 'Artisanal 22k gold plated Kundan & Polki ornaments',
+      image: '/product-jewellery-1.png',
+      season: 'Fine Jewels',
+      link: '/jewellery',
+      productCount: 25
+    },
+    {
+      id: 'lehenga',
+      name: 'Lehenga Collection',
+      tagline: 'Intricate gota patti and cutdana wedding ensembles',
+      image: '/collection-festive.png',
+      season: 'Festive Couture',
+      link: '/products?category=lehenga',
+      productCount: 30
+    },
+    {
+      id: 'celeb',
+      name: 'Celebrity Inspired Collection',
+      tagline: 'Recreate iconic red carpet styles by Ankita Sarkar',
+      image: '/product-gown-1.png',
+      season: 'Studio Picks',
+      link: '/products?collection=celebrity-inspired',
+      productCount: 14
+    },
+    {
+      id: 'everyday',
+      name: 'Everyday / Daily Wear Collection',
+      tagline: 'Ready-to-wear premium silk kurtas and palazzo sets',
+      image: '/collection-emerald.png',
+      season: 'Luxury Pret',
+      link: '/products?collection=luxury-pret',
+      productCount: 35
+    }
+  ];
   return (
     <div className="collections-page">
       {/* Editorial Hero */}
@@ -33,23 +76,10 @@ export default function Collections() {
       </div>
 
       <section className="section container">
-        {/* Curated Tabs Navigation */}
-        <div className="collections-tabs">
-          {tabs.map(tab => (
-            <button
-              key={tab.id}
-              className={`collections-tab-btn ${activeTab === tab.id ? 'collections-tab-btn--active' : ''}`}
-              onClick={() => setActiveTab(tab.id)}
-            >
-              {tab.name}
-            </button>
-          ))}
-        </div>
-
         {/* Collections Grid */}
         <div className="collections-grid-refined">
-          {filtered.map(col => (
-            <Link to={`/products?collection=${col.slug}`} key={col.id} className="collection-refined-card">
+          {mainCollections.map(col => (
+            <Link to={col.link} key={col.id} className="collection-refined-card">
               <div className="collection-refined-card__img-wrap">
                 <img src={col.image} alt={col.name} className="collection-refined-card__img" loading="lazy" />
                 <div className="collection-refined-card__overlay" />

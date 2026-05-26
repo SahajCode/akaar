@@ -24,6 +24,24 @@
   --blush-lt:    #F5E4E4;
   --white:       #FFFFFF;
 
+  /* Compatibility aliases for var(--color-*) style vars */
+  --color-ivory:       var(--ivory);
+  --color-cream:       var(--cream);
+  --color-cream-dark:  var(--cream-dark);
+  --color-gold:        var(--gold);
+  --color-gold-lt:     var(--gold-lt);
+  --color-gold-dk:     var(--gold-dk);
+  --color-maroon:      var(--maroon);
+  --color-maroon-lt:   var(--maroon-lt);
+  --color-emerald:     var(--emerald);
+  --color-emerald-lt:  var(--emerald-lt);
+  --color-charcoal:    var(--charcoal);
+  --color-charcoal-lt: var(--charcoal-lt);
+  --color-warm-gray:   var(--warm-gray);
+  --color-warm-gray-lt:var(--warm-gray-lt);
+  --color-blush:       var(--blush);
+  --color-blush-lt:    var(--blush-lt);
+
   /* Typography */
   --font-display: 'Playfair Display', Georgia, serif;
   --font-accent:  'Cormorant Garamond', Georgia, serif;
@@ -632,4 +650,47 @@ ul, ol {
   opacity: 0.9;
   line-height: 1.5;
   max-width: 600px;
+}
+
+/* ---------- Authentic Indian Studio Enhancements ---------- */
+.authentic-texture {
+  background-image: radial-gradient(rgba(201, 168, 76, 0.04) 1px, transparent 0);
+  background-size: 16px 16px;
+  background-color: var(--ivory);
+}
+
+.zari-trim {
+  border-top: 6px solid var(--gold);
+  border-image: repeating-linear-gradient(90deg, var(--gold), var(--gold) 6px, var(--gold-dk) 6px, var(--gold-dk) 12px) 10;
+}
+
+.gold-double-border {
+  border: 4px double var(--gold);
+  border-radius: var(--radius-md);
+  padding: var(--space-xl);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+
+.motif-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  margin: var(--space-xl) auto;
+  color: var(--gold);
+  font-size: 0.875rem;
+  letter-spacing: 0.15em;
+}
+
+.motif-divider::before,
+.motif-divider::after {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold));
+}
+
+.motif-divider::after {
+  background: linear-gradient(to left, transparent, var(--gold));
 }

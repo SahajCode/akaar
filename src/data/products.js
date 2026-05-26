@@ -19,12 +19,27 @@ const rawProducts = [
     isBestSeller: false,
     category: 'lehenga',
     collection: 'bridal',
-    description: 'An exquisite bridal lehenga featuring hand-stitched zardozi embroidery on pure silk. The intricate gold threadwork, mirror accents, and delicate beadwork make this a statement piece for your most special day.',
+    description: 'Ivory Zardozi Bridal Lehenga hand-crafted in pure silk and detailed rose gold zardozi embroidery. Designed by Ankita Sarkar, this premium bridal lehenga features authentic hand-woven embroidery, glittering mirror accents, and delicate metallic gold threadwork. A classic luxury ensemble curated for wedding celebrations, main ceremony vows, sangeet nights, and royal Indian festive receptions.',
     images: ['/product-lehenga.png', '/product-saree.png', '/product-anarkali.png'],
     sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'Custom'],
     rating: 4.9,
     reviewCount: 24,
     matchingItems: [9], // Paired with Kundan Choker
+    // New default SEO & Shopping fields
+    seoTitle: 'Ivory Zardozi Bridal Lehenga - Handcrafted Silk Couture | AKAAR',
+    metaDescription: 'Shop our signature Ivory Zardozi Bridal Lehenga. Handcrafted in pure silk with rose gold zardozi, gold thread, mirror work, and beads. Free worldwide shipping.',
+    focusKeywords: 'bridal lehenga, zardozi lehenga, ivory lehenga, designer wedding lehenga, pure silk lehenga',
+    altText: 'Artisan-crafted Ivory Zardozi Bridal Lehenga with rose gold and gold thread embellishments',
+    googleCategory: 'Apparel & Accessories > Clothing > Wedding & Bridal Party Apparel > Wedding Dresses',
+    brand: 'AKAAR',
+    gtinMpn: 'MPN-AKR-LHG-001',
+    condition: 'new',
+    availability: 'in_stock',
+    canonicalUrl: '',
+    customSchema: '',
+    ogTitle: 'Ivory Zardozi Bridal Lehenga - Silk Couture',
+    ogDescription: 'Exquisite bridal lehenga featuring hand-stitched zardozi embroidery on pure silk with mirror accents.',
+    ogImage: '/product-lehenga.png'
   },
   {
     id: 2,
@@ -44,12 +59,27 @@ const rawProducts = [
     isBestSeller: true,
     category: 'kurta', // Kurtis & Kurta Sets category mapping
     collection: 'festive',
-    description: 'Regal royal blue georgette anarkali adorned with gold zari embroidery on the yoke and hemline. Comes with matching churidar and sheer dupatta with golden border.',
+    description: 'Royal Blue Zari Anarkali crafted in flowing premium georgette with detailed gold zari hand-embroidery on the yoke and hemline. Designed for festive occasions, wedding celebrations, sangeet nights, and traditional Indian party wear. This elegant designer suit comes with a matching churidar and a sheer organza dupatta.',
     images: ['/product-anarkali.png', '/product-lehenga.png', '/product-saree.png'],
     sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'Custom'],
     rating: 4.7,
     reviewCount: 41,
     matchingItems: [10], // Paired with Polki Jhumkas
+    // New default SEO & Shopping fields
+    seoTitle: 'Royal Blue Zari Anarkali - Festive Georgette Suit | AKAAR',
+    metaDescription: 'Discover the Royal Blue Zari Anarkali suit. Embellished with heavy gold zari threadwork on georgette. Ideal for sangeet nights and Indian festive parties.',
+    focusKeywords: 'zari anarkali, royal blue anarkali suit, festive anarkali, designer indian suits',
+    altText: 'Royal Blue Zari Anarkali gown set with gold border sheer organza dupatta',
+    googleCategory: 'Apparel & Accessories > Clothing > Traditional Clothing > Shalwar Kameezes',
+    brand: 'AKAAR',
+    gtinMpn: 'MPN-AKR-ANK-002',
+    condition: 'new',
+    availability: 'in_stock',
+    canonicalUrl: '',
+    customSchema: '',
+    ogTitle: 'Royal Blue Zari Anarkali - Festive Wear',
+    ogDescription: 'Regal royal blue georgette anarkali gown detailed with premium golden zari stitchwork.',
+    ogImage: '/product-anarkali.png'
   },
   {
     id: 3,
@@ -69,12 +99,27 @@ const rawProducts = [
     isBestSeller: true,
     category: 'saree',
     collection: 'classic',
-    description: 'Handwoven Banarasi silk saree in deep wine red with intricate gold and silver zari brocade. The peacock motif pallu and temple border make it a timeless heirloom piece.',
+    description: 'Banarasi Wine Silk Saree handwoven in premium pure silk with intricate gold and silver zari brocade. Features an authentic peacock motif pallu, traditional temple borders, and designer handcrafting. An iconic heritage piece for pujas, wedding guest wear, bridal trousseaus, and luxury Indian ethnic celebrations.',
     images: ['/product-saree.png', '/product-lehenga.png', '/product-anarkali.png'],
     sizes: ['Free Size'],
     rating: 4.8,
     reviewCount: 63,
     matchingItems: [10], // Paired with Polki Jhumkas
+    // New default SEO & Shopping fields
+    seoTitle: 'Banarasi Wine Silk Saree - Handwoven Heritage | AKAAR',
+    metaDescription: 'Shop our authentic Banarasi Wine Silk Saree. Handcrafted pure silk saree with gold zari brocade, peacock motifs and temple borders for weddings and pujas.',
+    focusKeywords: 'banarasi silk saree, wine red saree, gold zari saree, pure silk saree, wedding guest saree',
+    altText: 'Deep wine red Banarasi silk saree with gold and silver zari weave border',
+    googleCategory: 'Apparel & Accessories > Clothing > Traditional Clothing > Sarees',
+    brand: 'AKAAR',
+    gtinMpn: 'MPN-AKR-SAR-003',
+    condition: 'new',
+    availability: 'in_stock',
+    canonicalUrl: '',
+    customSchema: '',
+    ogTitle: 'Banarasi Wine Silk Saree - Heritage Collection',
+    ogDescription: 'Handwoven pure Banarasi silk saree wreathed in classic gold zari patterns.',
+    ogImage: '/product-saree.png'
   },
   {
     id: 4,
@@ -94,12 +139,27 @@ const rawProducts = [
     isBestSeller: true,
     category: 'kurta',
     collection: 'everyday',
-    description: 'Lightweight emerald green Chanderi kurta with handblock printed yoke and delicate thread embroidery. Perfect versatile piece from office to festive gatherings.',
+    description: 'Emerald Chanderi Kurta Set detailed with handblock print motifs and fine thread embroidery. Tailored in lightweight premium Chanderi silk, this designer kurta set is perfect for everyday ethnic luxury, office wear, mehendi ceremonies, and festive gatherings.',
     images: ['/collection-emerald.png', '/product-anarkali.png', '/product-saree.png'],
     sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'Custom'],
     rating: 4.6,
     reviewCount: 89,
     matchingItems: [10],
+    // New default SEO & Shopping fields
+    seoTitle: 'Emerald Chanderi Kurta Set - Handblock Printed Silk | AKAAR',
+    metaDescription: 'Shop the Emerald Chanderi Kurta Set. Lightweight Chanderi silk featuring custom handblock prints and fine thread embroidery. Versatile and elegant.',
+    focusKeywords: 'chanderi kurta set, emerald green kurta, handblock print suit, daily wear kurtis',
+    altText: 'Emerald Green Chanderi silk kurta with handblock printed yoke',
+    googleCategory: 'Apparel & Accessories > Clothing > Traditional Clothing > Kurta Sets',
+    brand: 'AKAAR',
+    gtinMpn: 'MPN-AKR-KRT-004',
+    condition: 'new',
+    availability: 'in_stock',
+    canonicalUrl: '',
+    customSchema: '',
+    ogTitle: 'Emerald Chanderi Kurta Set',
+    ogDescription: 'Lightweight and daily luxury kurta set featuring detailed block print detailing.',
+    ogImage: '/collection-emerald.png'
   },
   {
     id: 5,
@@ -119,12 +179,27 @@ const rawProducts = [
     isBestSeller: false,
     category: 'indowestern', // Map to Indo-western
     collection: 'festive',
-    description: 'Contemporary sharara set in dusty rose net with delicate sequence work and mirror embellishments. The antique gold thread adds a luxurious touch to this cocktail-ready ensemble.',
+    description: 'Dusty Rose Sharara Set designed in soft net and lining silk, adorned with delicate sequence embroidery and hand-set mirror work. Embellished with antique gold trims, this contemporary Indo-Western designer ensemble is ideal for cocktail parties, sangeet dancing, and modern festive guest outfits.',
     images: ['/collection-festive.png', '/product-saree.png', '/product-anarkali.png'],
     sizes: ['XS', 'S', 'M', 'L', 'XL', 'Custom'],
     rating: 4.5,
     reviewCount: 32,
     matchingItems: [10],
+    // New default SEO & Shopping fields
+    seoTitle: 'Dusty Rose Sharara Set - Mirror Work Indo-Western | AKAAR',
+    metaDescription: 'Order our Dusty Rose Sharara Set online. Delicate sequins, hand-set mirror work, and antique gold trims on premium net. Perfect sangeet outfit.',
+    focusKeywords: 'sharara set, dusty rose sharara, mirror work suit, sangeet dress, indo western outfit',
+    altText: 'Dusty Rose net sharara set with custom sequence embroidery and mirror work',
+    googleCategory: 'Apparel & Accessories > Clothing > Traditional Clothing > Salwar Kameezes',
+    brand: 'AKAAR',
+    gtinMpn: 'MPN-AKR-SHR-005',
+    condition: 'new',
+    availability: 'in_stock',
+    canonicalUrl: '',
+    customSchema: '',
+    ogTitle: 'Dusty Rose Sharara Set',
+    ogDescription: 'Soft net sharara set displaying premium mirror work and sequins.',
+    ogImage: '/collection-festive.png'
   },
   {
     id: 6,
@@ -144,12 +219,27 @@ const rawProducts = [
     isBestSeller: true,
     category: 'kurta', // Map to kurta
     collection: 'classic',
-    description: 'Handcrafted cotton silk suit with traditional Phulkari embroidery in vibrant multicolor threads on an ivory base. A celebration of Punjab\'s folk art heritage.',
+    description: 'Ivory Kashmiri Phulkari Suit hand-embroidered with vibrant multicolor threads on a premium cotton silk base. Showcases authentic Phulkari craft patterns, perfect for festive events, casual daytime luxury, and cultural Indian gatherings.',
     images: ['/hero-banner-1.png', '/product-lehenga.png', '/product-saree.png'],
     sizes: ['S', 'M', 'L', 'XL', 'XXL', 'Custom'],
     rating: 4.8,
     reviewCount: 57,
     matchingItems: [10],
+    // New default SEO & Shopping fields
+    seoTitle: 'Ivory Kashmiri Phulkari Suit - Hand Embroidered | AKAAR',
+    metaDescription: 'Explore our Ivory Kashmiri Phulkari Suit. Hand-crafted phulkari floral motifs in multicolor silk threads on cotton silk base. Heritage look.',
+    focusKeywords: 'phulkari suit, kashmiri embroidery suit, ivory ethnic suit, cotton silk suit',
+    altText: 'Ivory Kashmiri Phulkari suit displaying detailed multicolor hand embroidery',
+    googleCategory: 'Apparel & Accessories > Clothing > Traditional Clothing > Shalwar Kameezes',
+    brand: 'AKAAR',
+    gtinMpn: 'MPN-AKR-SUT-006',
+    condition: 'new',
+    availability: 'in_stock',
+    canonicalUrl: '',
+    customSchema: '',
+    ogTitle: 'Ivory Kashmiri Phulkari Suit',
+    ogDescription: 'Traditional handcrafted Phulkari embroidery on premium ivory cotton-silk.',
+    ogImage: '/hero-banner-1.png'
   },
   {
     id: 7,
@@ -169,12 +259,27 @@ const rawProducts = [
     isBestSeller: false,
     category: 'lehenga',
     collection: 'bridal',
-    description: 'Luxurious tissue silk lehenga in deep maroon with gota patti borders and cutdana embellishments. The subtle shimmer of tissue silk catches light beautifully for evening events.',
+    description: 'Maroon Tissue Silk Lehenga crafted in shimmering tissue silk with gota patti borders and intricate cutdana hand-embroidery. This luxury bridal lehenga catches lights beautifully, making it an excellent choice for wedding receptions, sangeet nights, and high-fashion ethnic celebrations.',
     images: ['/collection-festive.png', '/product-lehenga.png', '/product-saree.png'],
     sizes: ['XS', 'S', 'M', 'L', 'XL', 'Custom'],
     rating: 4.9,
     reviewCount: 18,
     matchingItems: [9],
+    // New default SEO & Shopping fields
+    seoTitle: 'Maroon Tissue Silk Lehenga - Gota Patti Bridal | AKAAR',
+    metaDescription: 'Shop our luxury Maroon Tissue Silk Lehenga. Embellished with classic gota patti borders and fine cutdana beads. Ideal for receptions and sangeet.',
+    focusKeywords: 'maroon lehenga, tissue silk lehenga, gota patti lehenga, reception lehenga, bridal lehenga maroon',
+    altText: 'Deep maroon tissue silk lehenga with reflective gota patti borders and cutdana beads',
+    googleCategory: 'Apparel & Accessories > Clothing > Wedding & Bridal Party Apparel > Wedding Dresses',
+    brand: 'AKAAR',
+    gtinMpn: 'MPN-AKR-LHG-007',
+    condition: 'new',
+    availability: 'in_stock',
+    canonicalUrl: '',
+    customSchema: '',
+    ogTitle: 'Maroon Tissue Silk Lehenga',
+    ogDescription: 'Shimmering maroon tissue silk lehenga detailed with custom gota work.',
+    ogImage: '/collection-festive.png'
   },
   {
     id: 8,
@@ -194,12 +299,27 @@ const rawProducts = [
     isBestSeller: false,
     category: 'kurta',
     collection: 'everyday',
-    description: 'Breezy linen-cotton palazzo set with hand block print in sage green. Comfortable, stylish, and effortlessly elegant for everyday wear with an earthy Indian aesthetic.',
+    description: 'Sage Green Palazzo Kurta set made of premium linen-cotton. Features authentic hand block print details and a comfortable, relaxed fit. An eco-luxury designer piece tailored for everyday casual ethnic styling, travel, and warm-weather gatherings.',
     images: ['/collection-emerald.png', '/product-anarkali.png', '/product-lehenga.png'],
     sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
     rating: 4.4,
     reviewCount: 112,
     matchingItems: [10],
+    // New default SEO & Shopping fields
+    seoTitle: 'Sage Green Palazzo Kurta Set - Linen Block Print | AKAAR',
+    metaDescription: 'Shop the eco-friendly Sage Green Palazzo Kurta. Crafted in breathable linen-cotton with hand block print motifs. Effortless casual ethnic style.',
+    focusKeywords: 'palazzo kurta set, sage green kurta, linen cotton suits, block print kurta, daily wear suits',
+    altText: 'Sage green linen-cotton kurta set with printed palazzo trousers',
+    googleCategory: 'Apparel & Accessories > Clothing > Traditional Clothing > Shalwar Kameezes',
+    brand: 'AKAAR',
+    gtinMpn: 'MPN-AKR-KRT-008',
+    condition: 'new',
+    availability: 'in_stock',
+    canonicalUrl: '',
+    customSchema: '',
+    ogTitle: 'Sage Green Palazzo Kurta Set',
+    ogDescription: 'Breezy and comfortable linen-cotton block printed set for casual comfort.',
+    ogImage: '/collection-emerald.png'
   },
   {
     id: 9,
@@ -219,7 +339,7 @@ const rawProducts = [
     isBestSeller: true,
     category: 'jewellery',
     collection: 'bridal',
-    description: 'A masterpiece choker set showcasing raw uncut polki diamonds set in 22k champagne gold plating, accented by high-grade teardrop emeralds and traditional red-green meenakari artwork on the back.',
+    description: 'Royal Kundan Choker Set plated in 22k champagne gold with raw uncut polki diamonds, teardrop emerald green beads, and traditional meenakari artwork. This statement bridal jewellery set is artisan-crafted to pair perfectly with wedding lehengas and bridal sarees.',
     images: ['/product-jewellery-1.png'],
     sizes: ['Free Size (Adjustable Dori)'],
     rating: 4.9,
@@ -229,6 +349,21 @@ const rawProducts = [
     metalTone: 'Champagne Gold',
     stoneType: 'Kundan & Emerald',
     style: 'Choker Set',
+    // New default SEO & Shopping fields
+    seoTitle: 'Royal Kundan Choker Set - 22k Gold Plated Polki | AKAAR',
+    metaDescription: 'Shop our Royal Kundan Choker Set. Plated in 22k gold with uncut polki diamonds, emerald green drops and meenakari backing. Bridal collection.',
+    focusKeywords: 'kundan choker set, bridal jewelry, polki diamond necklace, gold plated choker, emerald necklace',
+    altText: 'Bridal 22k champagne gold plated Kundan choker necklace with emerald teardrops',
+    googleCategory: 'Apparel & Accessories > Jewelry > Necklaces',
+    brand: 'AKAAR',
+    gtinMpn: 'MPN-AKR-JWL-009',
+    condition: 'new',
+    availability: 'in_stock',
+    canonicalUrl: '',
+    customSchema: '',
+    ogTitle: 'Royal Kundan Choker Set - Fine Bridal Jewelry',
+    ogDescription: 'Champagne gold plated polki kundan necklace wreathed in emerald drops.',
+    ogImage: '/product-jewellery-1.png'
   },
   {
     id: 10,
@@ -248,7 +383,7 @@ const rawProducts = [
     isBestSeller: false,
     category: 'jewellery',
     collection: 'festive',
-    description: 'Exquisite artisan-crafted statement jhumkas featuring fine floral gold filigree, uncut polki stones, deep pink ruby drops, and suspended white seed pearls. Perfect statement piece.',
+    description: 'Polki Statement Jhumkas plated in 22k antique gold with uncut polki stones, deep pink ruby drops, and premium seed pearls. This luxury designer earring set features fine filigree work, ideal for styling with sarees, gowns, and Indo-Western wear.',
     images: ['/product-jewellery-2.png'],
     sizes: ['Free Size'],
     rating: 4.8,
@@ -258,6 +393,21 @@ const rawProducts = [
     metalTone: 'Antique Gold',
     stoneType: 'Polki & Ruby',
     style: 'Jhumkas',
+    // New default SEO & Shopping fields
+    seoTitle: 'Polki Statement Jhumkas - Antique Gold Filigree | AKAAR',
+    metaDescription: 'Shop our Polki Statement Jhumkas online. Gold plated antique earrings with ruby beads, pearls and uncut polki. Complete the look.',
+    focusKeywords: 'polki jhumkas, statement earrings, antique gold earrings, ruby drop jhumkas, designer jewellery',
+    altText: 'Antique gold plated filigree Polki jhumka earrings with rubies and seed pearls',
+    googleCategory: 'Apparel & Accessories > Jewelry > Earrings',
+    brand: 'AKAAR',
+    gtinMpn: 'MPN-AKR-JWL-010',
+    condition: 'new',
+    availability: 'in_stock',
+    canonicalUrl: '',
+    customSchema: '',
+    ogTitle: 'Polki Statement Jhumkas - Antique Gold',
+    ogDescription: 'Arresting floral filigree jhumkas adorned with uncut polki and rubies.',
+    ogImage: '/product-jewellery-2.png'
   },
   {
     id: 11,
@@ -277,12 +427,27 @@ const rawProducts = [
     isBestSeller: false,
     category: 'gown',
     collection: 'festive',
-    description: 'An elegant designer gown tailored in premium velvet silk. Embellished with heavy dabka, zardozi, and sequence hand embroidery on the bodice and sleeve cuffs, giving an editorial look of absolute luxury.',
+    description: 'Deep Maroon Zardozi Gown tailored in premium silk velvet with detailed gold dabka and zardozi hand embroidery on the bodice and cuffs. An editorial Indo-Western designer gown created for wedding receptions, cocktail parties, and formal sangeet guest styling.',
     images: ['/product-gown-1.png'],
     sizes: ['XS', 'S', 'M', 'L', 'XL', 'Custom'],
     rating: 4.9,
     reviewCount: 15,
     matchingItems: [10],
+    // New default SEO & Shopping fields
+    seoTitle: 'Deep Maroon Zardozi Gown - Silk Velvet Couture | AKAAR',
+    metaDescription: 'Order the Deep Maroon Zardozi Velvet Gown. Tailored in silk velvet with heavy gold dabka handwork on collar and sleeves. Perfect reception outfit.',
+    focusKeywords: 'velvet gown, zardozi gown, maroon velvet dress, reception gown, indo western gown',
+    altText: 'Deep maroon silk velvet gown with hand-stitched gold zardozi detailing',
+    googleCategory: 'Apparel & Accessories > Clothing > Dresses',
+    brand: 'AKAAR',
+    gtinMpn: 'MPN-AKR-GWN-011',
+    condition: 'new',
+    availability: 'in_stock',
+    canonicalUrl: '',
+    customSchema: '',
+    ogTitle: 'Deep Maroon Velvet Zardozi Gown',
+    ogDescription: 'Heavy velvet designer gown detailed with authentic metallic gold dabka stitching.',
+    ogImage: '/product-gown-1.png'
   },
   {
     id: 12,
@@ -302,12 +467,27 @@ const rawProducts = [
     isBestSeller: true,
     category: 'indowestern',
     collection: 'everyday',
-    description: 'A modern Indo-Western draped dress with a flowing asymmetric design. Fashioned from premium georgette satin that glistens under evening lights, paired with an elegant built-in belt with hand-sewn beads.',
+    description: 'Champagne Gold Draped Dress in shimmering georgette satin with a modern asymmetric drape. Features an elegant built-in belt with hand-sewn glass beads, making it a premium fusion outfit for cocktail nights, sangeet events, and contemporary sangeet outfits.',
     images: ['/product-indowestern-1.png'],
     sizes: ['XS', 'S', 'M', 'L', 'XL', 'Custom'],
     rating: 4.7,
     reviewCount: 9,
     matchingItems: [10],
+    // New default SEO & Shopping fields
+    seoTitle: 'Champagne Gold Draped Dress - Indo-Western Fusion | AKAAR',
+    metaDescription: 'Shop our Champagne Gold Draped Dress. Flowing asymmetric georgette satin with an embellished beadwork belt. Modern cocktail party attire.',
+    focusKeywords: 'draped dress, champagne gold dress, indo western fusion, cocktail night gown, satin draped dress',
+    altText: 'Champagne Gold draped asymmetric dress with hand-sewn beaded waistband',
+    googleCategory: 'Apparel & Accessories > Clothing > Dresses',
+    brand: 'AKAAR',
+    gtinMpn: 'MPN-AKR-IWW-012',
+    condition: 'new',
+    availability: 'in_stock',
+    canonicalUrl: '',
+    customSchema: '',
+    ogTitle: 'Champagne Gold Satin Draped Dress',
+    ogDescription: 'Fluid georgette satin draped dress with handcrafted belt accents.',
+    ogImage: '/product-indowestern-1.png'
   },
 ];
 
@@ -613,7 +793,7 @@ export const testimonials = [
   {
     id: 1,
     name: 'Priya Sharma',
-    location: 'Delhi',
+    location: 'Hyderabad',
     rating: 5,
     text: 'AKAAR designed both my bridal lehenga and matching Kundan choker. The coordinate styling is absolutely stunning. The zardozi work and stone finishing are exceptional.',
     product: 'Ivory Zardozi Lehenga & Kundan Choker',
@@ -651,16 +831,344 @@ export const categories = [
 ];
 
 export const formatPrice = (price) => {
-  return new Intl.NumberFormat('en-IN', {
+  const formatted = new Intl.NumberFormat('en-IN', {
     style: 'currency',
     currency: 'INR',
     maximumFractionDigits: 0,
   }).format(price);
+  return formatted.replace('₹', '₹\u2009');
 };
 
 export const getDiscount = (price, originalPrice) => {
   return Math.round((1 - price / originalPrice) * 100);
 };
+
+export const defaultTexts = {
+  about: {
+    founderName: 'Ankita Sarkar',
+    storyTitle: 'AKAAR was never created as just a fashion label.',
+    storySubtitle: 'It was born from emotion, identity, and the dream of expressing feelings through art and design.',
+    storyBio: 'Founded by Ankita Sarkar, a Bengali girl from a small village in Adilabad, AKAAR reflects a journey filled with passion, courage, and persistence. From a very young age, Ankita saw fashion as more than clothing — it was a form of storytelling. While studying in 9th class, she discovered her love for art, colors, fabrics, and design. Fashion became the language through which she could express emotions that words could not fully capture.\n\nWith dreams far bigger than her surroundings, she moved to Hyderabad to pursue her vision of becoming a designer and building something meaningful of her own. The path was not easy. To continue funding her passion and keep her dream alive, she worked in different places while constantly learning, creating, and growing. Through every phase of the journey, her sister stood beside her as one of her biggest sources of support, helping her navigate the trials and triumphs.',
+    philosophyTitle: 'A Blend of Roots and Modern Grace',
+    philosophyDesc: 'Our design philosophy is anchored in bringing the richness of Indian heritage to light in fresh, modern ways. We work directly with weavers and artisans across regional clusters to preserve handloom techniques, while draping them in styles that appeal to the contemporary global citizen.',
+    craftsmanshipTitle: 'The Beauty of Handcrafted Detailing',
+    craftsmanshipDesc: 'Every gold thread of Zardozi, every block print, and every Polki setting is hand-selected. We believe luxury lies in patience. Our ensembles can take anywhere from 60 to 180 hours of handcrafting, weaving together stories of regional India.',
+    heroImage: '/about-artisan.png',
+    storyImage: '/product-lehenga.png',
+    philosophyImage: '/collection-emerald.png',
+    craftsmanshipImage: '/about-artisan.png',
+    experienceImage: '/collection-festive.png',
+    milestone1Title: 'Tollywood & Ads (2022-2023)',
+    milestone1Desc: 'Worked on Tollywood projects and advertisement shoots, gaining valuable experience in styling, creative direction, and designer fashion.',
+    milestone2Title: 'International Shipments',
+    milestone2Desc: 'Expanding internationally with overseas shipping and growing global recognition for her premium outfits and heritage jewellery.',
+    milestone3Title: 'IIT Hyderabad (2025)',
+    milestone3Desc: 'Invited as a Guest Lecturer at IIT Hyderabad — a proud milestone reflecting her journey from a small village dreamer to a recognized designer.'
+  },
+  home: {
+    hero1Heading: 'Shaped by\nDesign',
+    hero1Sub: 'A premium Indian fashion designer studio offering ethnic wear, custom designer outfits, and fine jewellery.',
+    hero1Image: '/hero-banner-1.png',
+    hero2Heading: 'Royal\nOrnaments',
+    hero2Sub: 'Handcrafted in 22k gold plating, uncut polki diamonds, and precious emeralds.',
+    hero2Image: '/product-jewellery-1.png',
+    hero3Heading: 'Artisan\nBespoke',
+    hero3Sub: 'Collaborate with our studio master designers to tailor your dream wedding ensemble.',
+    hero3Image: '/about-artisan.png',
+    arrivalsTitle: 'New Designer Arrivals',
+    arrivalsSub: 'Discover our latest collection of hand-embellished couture and bespoke jewellery pieces.',
+    collectionsTitle: 'Signature AKAAR Collections',
+    collectionsSub: 'From bridal grandeur to modern coordinates — discover curated aesthetics wreathed in tradition.',
+    festiveTitle: 'Festive & Bridal Edit',
+    festiveDesc: 'A celebration of royal embroideries, raw hand-spun silks, and elaborate zardozi craft. Curated for the modern bride and family celebrations.',
+    festiveImage: '/collection-festive.png',
+    jewelleryTitle: 'Designer Jewellery',
+    jewellerySub: 'Complement your couture. Explore premium hand-carved Kundan chokers, Polki jhumkas, and royal ornaments.',
+    jewelleryBannerTitle: '22k Gold Kundan & Polki',
+    jewelleryBannerDesc: 'Each piece is handcrafted using antique filigree work, teardrop emeralds, and fine meenakari. Created to elevate standard bridal ensembles.',
+    jewelleryBannerImage: '/product-jewellery-1.png',
+    completeLookTitle: 'Complete the Look',
+    completeLookSub: 'Discover styling coordination. Our studio stylists align fine jewellery with matching couture for harmonious bridal and sangeet looks.',
+    completeLookStylistNote: '"Contrast the pristine ivory silk of the Zardozi Bridal Lehenga with the rich forest green drops of our Royal Kundan Choker Set. The champagne gold base plating of the jewellery mirrors the intricate, hand-stitched zardozi gold threads, crafting a coordinated heritage statement."',
+    customTitle: 'Step Into Our Bespoke Couture Room',
+    customDesc1: 'AKAAR Couture functions as a collaborative design studio. If you are looking for a completely custom wedding lehenga, specific necklines on anarkalis, or matching jewellery suites, our studio stylists and karigars will build it for you.',
+    customDesc2: 'Submit your outfit sketches, color preferences, and target date. We manage everything from textile sourcing to patterns and hand-embroidery.',
+    customImage: '/about-artisan.png',
+    journalTitle: 'The Styling Journal',
+    journalSub: 'Artisanal guides, styling coordination rules, and designer insights from our studio editors.',
+    patronsTitle: 'Patron & Customer Looks',
+    patronsSub: 'Real brides, statement celebrations. Discover how our patrons styled AKAAR outfits and jewellery.',
+    patronImage1: '/product-lehenga.png',
+    patronImage2: '/product-jewellery-1.png',
+    patronImage3: '/collection-festive.png',
+    patronImage4: '/product-jewellery-2.png',
+    patronImage5: '/collection-emerald.png',
+    patronImage6: '/product-gown-1.png',
+    ctaTitle: 'Co-Create Your Dream Ensemble',
+    ctaSub: 'Connect directly with our head of design for sizing guidelines, jewellery pairings, and bespoke sketch designs.'
+  },
+  customStudio: {
+    heroTitle: 'Custom Studio',
+    heroSub: 'Designed around you. Crafted with emotion.',
+    heroImage: '', // CSS background override option
+    step1Title: '1. Share Your Idea',
+    step1Desc: 'Collaborate with designer Ankita Sarkar. Share your sketches, reference photos, or Pinterest inspiration boards to lay out the creative vision.',
+    step2Title: '2. Fabric & Design Consultation',
+    step2Desc: 'Discuss and select premium handloom Banarasi silks, raw cotton-silks, georgettes, and choosing handcrafted zardozi or gota patti patterns.',
+    step3Title: '3. Measurements & Fitting',
+    step3Desc: 'Get detailed custom sizing guided by our master pattern makers, supported by virtual calls to ensure a flawless, tailored silhouette.',
+    step4Title: '4. Final Handcrafted Creation',
+    step4Desc: 'Our senior karigars spend 60 to 120 hours meticulously embroidering, hand-stitching, and auditing your outfit for absolute perfection.',
+    creationsTitle: 'What We Create',
+    creationsSub: 'Explore the wide range of bespoke garments and paired accessories we craft for our patrons.',
+    whyChooseTitle: 'Why Choose AKAAR Custom Studio',
+    whyChooseSub: 'We merge centuries-old Indian artisan heritage with personalized attention to build ensembles that feel like a second skin.',
+    whyChooseImage: '/about-artisan.png',
+    formTitle: 'Begin Your Custom Creation',
+    formDesc: 'Complete the design brief. Once submitted, it will compile your specifications and open a WhatsApp conversation directly with our studio styling head.'
+  },
+  contact: {
+    heroTitle: 'Contact AKAAR',
+    heroSub: "Connect directly with Ankita Sarkar's studio head for sizing consultations, styling coords, or custom outfit designs.",
+    heroImage: '/collection-festive.png',
+    formTitle: 'Send us a WhatsApp Enquiry',
+    infoTitle: 'Connect with Us',
+    address: 'Hyderabad, India\n(Appointment Only)',
+    hoursTitle: 'Studio Hours',
+    hoursLine1: 'Monday – Friday | 10:00 AM – 7:00 PM',
+    hoursLine2: 'Saturday | 11:00 AM – 6:00 PM',
+    hoursLine3: 'Sunday | By Appointment',
+    instagram: '@akaar.in',
+    facebook: 'AKAAR India'
+  },
+  mainCollections: [
+    {
+      id: 'sig',
+      name: 'Signature AKAAR Collection',
+      tagline: 'Handwoven heritage and bespoke tailoring',
+      image: '/hero-banner-1.png',
+      season: 'Signature Line',
+      link: '/products',
+      productCount: 42
+    },
+    {
+      id: 'bridal',
+      name: 'Bridal Collection',
+      tagline: 'Ornate gold thread zardozi and raw silk vows',
+      image: '/product-lehenga.png',
+      season: 'Bridal Couture',
+      link: '/products?collection=bridal-couture',
+      productCount: 24
+    },
+    {
+      id: 'jewel',
+      name: 'Designer Jewellery',
+      tagline: 'Artisanal 22k gold plated Kundan & Polki ornaments',
+      image: '/product-jewellery-1.png',
+      season: 'Fine Jewels',
+      link: '/jewellery',
+      productCount: 25
+    },
+    {
+      id: 'lehenga',
+      name: 'Lehenga Collection',
+      tagline: 'Intricate gota patti and cutdana wedding ensembles',
+      image: '/collection-festive.png',
+      season: 'Festive Couture',
+      link: '/products?category=lehenga',
+      productCount: 30
+    },
+    {
+      id: 'celeb',
+      name: 'Celebrity Inspired Collection',
+      tagline: 'Recreate iconic red carpet styles by Ankita Sarkar',
+      image: '/product-gown-1.png',
+      season: 'Studio Picks',
+      link: '/products?collection=celebrity-inspired',
+      productCount: 14
+    },
+    {
+      id: 'everyday',
+      name: 'Everyday / Daily Wear Collection',
+      tagline: 'Ready-to-wear premium silk kurtas and palazzo sets',
+      image: '/collection-emerald.png',
+      season: 'Luxury Pret',
+      link: '/products?collection=luxury-pret',
+      productCount: 35
+    }
+  ]
+};
+
+const defaultReviews = [
+  {
+    id: 1,
+    productId: 1,
+    productName: 'Ivory Zardozi Bridal Lehenga',
+    name: 'Priya Sharma',
+    location: 'Hyderabad',
+    rating: 5,
+    text: 'This Ivory Zardozi Lehenga is absolutely magical! I wore it for my wedding reception, and it was the highlight of the evening. The gold threadwork is incredibly fine, and the silk fabric falls beautifully. Truly an heirloom piece that I will cherish forever. Designed with absolute perfection.',
+    date: '2026-05-10',
+    verified: true,
+    approved: true,
+    pinned: true,
+    img: '/product-lehenga.png'
+  },
+  {
+    id: 2,
+    productId: 1,
+    productName: 'Ivory Zardozi Bridal Lehenga',
+    name: 'Shreya Reddy',
+    location: 'Delhi',
+    rating: 5,
+    text: 'Gorgeous lehenga. The zardozi details are very heavy and look extremely rich. I requested minor customizations to the blouse neck, and the AKAAR team was super cooperative. Fits perfectly.',
+    date: '2026-05-18',
+    verified: true,
+    approved: true,
+    pinned: false,
+    img: ''
+  },
+  {
+    id: 3,
+    productId: 1,
+    productName: 'Ivory Zardozi Bridal Lehenga',
+    name: 'Ritu Sen',
+    location: 'Kolkata',
+    rating: 4,
+    text: 'Lovely finishing. Sizing was slightly loose around the waist but their master tailors guide helped me get it adjusted locally. The fabric feel is outstanding.',
+    date: '2026-05-22',
+    verified: true,
+    approved: true,
+    pinned: false,
+    img: ''
+  },
+  {
+    id: 4,
+    productId: 2,
+    productName: 'Royal Blue Zari Anarkali',
+    name: 'Kavya G.',
+    location: 'Hyderabad',
+    rating: 5,
+    text: 'Stunning royal blue color. The gold zari embroidery stands out beautifully. Wore it for a family puja and sangeet function, got so many compliments. High quality georgette.',
+    date: '2026-05-12',
+    verified: true,
+    approved: true,
+    pinned: true,
+    img: '/product-anarkali.png'
+  },
+  {
+    id: 5,
+    productId: 2,
+    productName: 'Royal Blue Zari Anarkali',
+    name: 'Neha Kapoor',
+    location: 'Mumbai',
+    rating: 4,
+    text: 'Very comfortable and grand. The dupatta length is generous and borders are beautifully sewn. Perfect for festive celebrations.',
+    date: '2026-05-20',
+    verified: true,
+    approved: true,
+    pinned: false,
+    img: ''
+  },
+  {
+    id: 6,
+    productId: 3,
+    productName: 'Banarasi Wine Silk Saree',
+    name: 'Meera Nair',
+    location: 'Mumbai',
+    rating: 5,
+    text: 'A pure work of art. The Banarasi silk is thick, authentic, and drapes elegantly. The wine red shade looks deeply luxurious. The packaging was top tier too.',
+    date: '2026-05-11',
+    verified: true,
+    approved: true,
+    pinned: true,
+    img: '/product-saree.png'
+  },
+  {
+    id: 7,
+    productId: 3,
+    productName: 'Banarasi Wine Silk Saree',
+    name: 'Sadhana Rao',
+    location: 'Chennai',
+    rating: 5,
+    text: 'Timeless masterpiece. The peacock motif pallu is spectacular. Worth every single rupee!',
+    date: '2026-05-19',
+    verified: true,
+    approved: true,
+    pinned: false,
+    img: ''
+  },
+  {
+    id: 8,
+    productId: 9,
+    productName: 'Royal Kundan Choker Set',
+    name: 'Aishwarya Y.',
+    location: 'Bangalore',
+    rating: 5,
+    text: 'Matches my bridal wear perfectly. The uncut polki diamonds have a beautiful vintage shine, and the emerald drop beads are high-grade. Felt like a queen wearing it.',
+    date: '2026-05-14',
+    verified: true,
+    approved: true,
+    pinned: true,
+    img: '/product-jewellery-1.png'
+  },
+  {
+    id: 9,
+    productId: 10,
+    productName: 'Polki Statement Jhumkas',
+    name: 'Divya M.',
+    location: 'Hyderabad',
+    rating: 5,
+    text: 'Absolutely beautiful. The filigree work is very delicate and the pearls are lovely. Not too heavy, wears comfortably.',
+    date: '2026-05-15',
+    verified: true,
+    approved: true,
+    pinned: true,
+    img: '/product-jewellery-2.png'
+  },
+  {
+    id: 10,
+    productId: 4,
+    productName: 'Emerald Chanderi Kurta Set',
+    name: 'Preeti Shah',
+    location: 'Pune',
+    rating: 5,
+    text: 'Very elegant and breathable. Ideal for office work and semi-festive gatherings. The block print is extremely neat.',
+    date: '2026-05-24',
+    verified: true,
+    approved: true,
+    pinned: false,
+    img: '/collection-emerald.png'
+  },
+  {
+    id: 11,
+    productId: 5,
+    productName: 'Dusty Rose Sharara Set',
+    name: 'Tanya Dua',
+    location: 'Gurgaon',
+    rating: 4,
+    text: 'The net is soft and non-itchy. The sequence patterns shimmer nicely under sangeet lights. Fits exactly to size chart.',
+    date: '2026-05-21',
+    verified: true,
+    approved: true,
+    pinned: false,
+    img: '/collection-festive.png'
+  },
+  {
+    id: 12,
+    productId: 11,
+    productName: 'Deep Maroon Zardozi Gown',
+    name: 'Nisha Pillai',
+    location: 'Kochi',
+    rating: 5,
+    text: 'Outstanding velvet quality! Thick, rich, and plush. The zardozi borders on sleeves are gorgeous. Perfect reception dress.',
+    date: '2026-05-23',
+    verified: true,
+    approved: true,
+    pinned: true,
+    img: '/product-gown-1.png'
+  }
+];
 
 // LocalStorage Sync Logic for persistent admin edits
 if (typeof window !== 'undefined') {
@@ -672,6 +1180,12 @@ if (typeof window !== 'undefined') {
   }
   if (!localStorage.getItem('akaar_blogs')) {
     localStorage.setItem('akaar_blogs', JSON.stringify(rawBlogs));
+  }
+  if (!localStorage.getItem('akaar_reviews')) {
+    localStorage.setItem('akaar_reviews', JSON.stringify(defaultReviews));
+  }
+  if (!localStorage.getItem('akaar_site_texts')) {
+    localStorage.setItem('akaar_site_texts', JSON.stringify(defaultTexts));
   }
 }
 
@@ -686,3 +1200,11 @@ export const collections = typeof window !== 'undefined' && localStorage.getItem
 export const blogs = typeof window !== 'undefined' && localStorage.getItem('akaar_blogs')
   ? JSON.parse(localStorage.getItem('akaar_blogs'))
   : rawBlogs;
+
+export const reviews = typeof window !== 'undefined' && localStorage.getItem('akaar_reviews')
+  ? JSON.parse(localStorage.getItem('akaar_reviews'))
+  : defaultReviews;
+
+export const siteTexts = typeof window !== 'undefined' && localStorage.getItem('akaar_site_texts')
+  ? JSON.parse(localStorage.getItem('akaar_site_texts'))
+  : defaultTexts;

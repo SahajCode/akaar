@@ -1,4 +1,5 @@
 import { MessageCircle, MapPin, Phone, Mail } from 'lucide-react';
+import { siteTexts } from '../data/products';
 import './Contact.css';
 
 export default function Contact() {
@@ -17,16 +18,40 @@ export default function Contact() {
     window.open(`https://wa.me/${settings.whatsapp}?text=${wa}`, '_blank');
   };
 
+  const contactTexts = siteTexts.contact || {
+    heroTitle: 'Contact AKAAR',
+    heroSub: "Connect directly with Ankita Sarkar's studio head for sizing consultations, styling coords, or custom outfit designs.",
+    heroImage: '/collection-festive.png',
+    formTitle: 'Send us a WhatsApp Enquiry',
+    infoTitle: 'Connect with Us',
+    address: 'Hyderabad, India\n(Appointment Only)',
+    hoursTitle: 'Studio Hours',
+    hoursLine1: 'Monday – Friday | 10:00 AM – 7:00 PM',
+    hoursLine2: 'Saturday | 11:00 AM – 6:00 PM',
+    hoursLine3: 'Sunday | By Appointment',
+    instagram: '@akaar.in',
+    facebook: 'AKAAR India'
+  };
+
+  const hoursRows = [
+    contactTexts.hoursLine1 || 'Monday – Friday | 10:00 AM – 7:00 PM',
+    contactTexts.hoursLine2 || 'Saturday | 11:00 AM – 6:00 PM',
+    contactTexts.hoursLine3 || 'Sunday | By Appointment',
+  ].map(line => {
+    const parts = line.split('|');
+    return [parts[0]?.trim() || '', parts[1]?.trim() || ''];
+  });
+
   return (
     <div className="contact-page">
       {/* Editorial Hero */}
-      <div className="editorial-hero" style={{ backgroundImage: `url('/collection-festive.png')` }}>
+      <div className="editorial-hero zari-trim" style={{ backgroundImage: `url(${contactTexts.heroImage || '/collection-festive.png'})` }}>
         <div className="editorial-hero__overlay" />
         <div className="editorial-hero__content container">
           <span className="label">Get in Touch</span>
-          <h1 className="heading-xl">Contact AKAAR</h1>
+          <h1 className="heading-xl">{contactTexts.heroTitle || 'Contact AKAAR'}</h1>
           <p className="body-lg">
-            Connect directly with Ankita Sarkar's studio head for sizing consultations, styling coords, or custom outfit designs.
+            {contactTexts.heroSub}
           </p>
         </div>
       </div>
@@ -35,7 +60,7 @@ export default function Contact() {
         <div className="contact-grid">
           {/* Form */}
           <div className="contact-form-card">
-            <h2 className="heading-md mb-xl">Send us a WhatsApp Enquiry</h2>
+            <h2 className="heading-md mb-xl">{contactTexts.formTitle || 'Send us a WhatsApp Enquiry'}</h2>
             <form className="contact-form" onSubmit={handleSubmit}>
               <div className="form-group">
                 <label htmlFor="name" className="form-label">Your Name</label>
@@ -62,7 +87,7 @@ export default function Contact() {
           {/* Info */}
           <div className="contact-info">
             <div className="contact-info-card">
-              <h3 className="heading-sm mb-lg">Connect with Us</h3>
+              <h3 className="heading-sm mb-lg">{contactTexts.infoTitle || 'Connect with Us'}</h3>
 
               <div className="contact-detail">
                 <div className="contact-detail__icon"><MessageCircle size={20} /></div>
@@ -92,19 +117,15 @@ export default function Contact() {
                 <div className="contact-detail__icon"><MapPin size={20} /></div>
                 <div>
                   <p className="contact-detail__label">Studio / Showroom</p>
-                  <p className="contact-detail__val">New Delhi, India<br />(Appointment Only)</p>
+                  <p className="contact-detail__val" style={{ whiteSpace: 'pre-line' }}>{contactTexts.address}</p>
                 </div>
               </div>
             </div>
 
             <div className="contact-info-card">
-              <h3 className="heading-sm mb-md">Studio Hours</h3>
+              <h3 className="heading-sm mb-md">{contactTexts.hoursTitle || 'Studio Hours'}</h3>
               <div className="hours-grid">
-                {[
-                  ['Monday – Friday', '10:00 AM – 7:00 PM'],
-                  ['Saturday', '11:00 AM – 6:00 PM'],
-                  ['Sunday', 'By Appointment'],
-                ].map(([day, time]) => (
+                {hoursRows.map(([day, time]) => (
                   <div key={day} className="hours-row">
                     <span className="hours-day">{day}</span>
                     <span className="hours-time">{time}</span>
@@ -116,8 +137,8 @@ export default function Contact() {
             <div className="contact-info-card">
               <h3 className="heading-sm mb-md">Follow Us</h3>
               <div className="contact-socials">
-                <a href="#" className="contact-social">📸 @akaar.in</a>
-                <a href="#" className="contact-social">📘 AKAAR India</a>
+                <a href="#" className="contact-social">📸 {contactTexts.instagram || '@akaar.in'}</a>
+                <a href="#" className="contact-social">📘 {contactTexts.facebook || 'AKAAR India'}</a>
               </div>
             </div>
           </div>

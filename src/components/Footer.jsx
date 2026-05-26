@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { MapPin, Phone, Mail } from 'lucide-react';
 import './Footer.css';
 
@@ -33,6 +33,27 @@ export default function Footer() {
     ? JSON.parse(localStorage.getItem('akaar_settings'))
     : { whatsapp: '919063843137', email: 'hello@akaar.in' };
 
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const handleLogoClick = (e) => {
+    e.preventDefault();
+    if (location.pathname === '/') {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    } else {
+      navigate('/');
+      setTimeout(() => {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      }, 50);
+    }
+  };
+
   return (
     <footer className="footer">
       {/* Top ornament */}
@@ -62,7 +83,7 @@ export default function Footer() {
           <div className="footer__grid">
             {/* Brand column */}
             <div className="footer__brand">
-              <Link to="/" className="footer__logo">
+              <Link to="/" className="footer__logo" onClick={handleLogoClick}>
                 <span>AKAAR</span>
                 <span className="footer__logo-devanagari">आकार</span>
               </Link>
@@ -84,7 +105,7 @@ export default function Footer() {
               <div className="footer__contact-info">
                 <div className="footer__contact-item">
                   <MapPin size={14} />
-                  <span>New Delhi, India</span>
+                  <span>Hyderabad, India</span>
                 </div>
                 <div className="footer__contact-item">
                   <Phone size={14} />

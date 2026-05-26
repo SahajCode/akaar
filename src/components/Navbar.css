@@ -18,6 +18,11 @@
   top: -34px;
 }
 
+.header-container--solid.header-container--scrolled {
+  position: sticky;
+}
+
+
 /* ---- Announcement bar ---- */
 .announcement-bar {
   background: var(--charcoal);

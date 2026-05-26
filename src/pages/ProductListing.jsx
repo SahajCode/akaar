@@ -89,7 +89,15 @@ export default function ProductListing() {
 
   let filtered = [...products];
   if (filterNew)        filtered = filtered.filter(p => p.isNew);
-  if (collectionFilter) filtered = filtered.filter(p => p.collection === collectionFilter);
+  if (collectionFilter) {
+    filtered = filtered.filter(p => {
+      if (p.collection === collectionFilter) return true;
+      if (collectionFilter === 'bridal-couture' && p.collection === 'bridal') return true;
+      if (collectionFilter === 'luxury-pret' && p.collection === 'everyday') return true;
+      if (collectionFilter === 'celebrity-inspired' && p.collection === 'festive') return true;
+      return false;
+    });
+  }
   
   // Apply state filtering
   if (selectedCats.length)   filtered = filtered.filter(p => selectedCats.includes(p.category));

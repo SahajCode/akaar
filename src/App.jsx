@@ -84,10 +84,64 @@ function Layout({ children }) {
   );
 }
 
+function SEOUpdater() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const savedSettings = JSON.parse(localStorage.getItem('akaar_settings')) || {
+      seoTitle: 'AKAAR – Shaped by Design | Premium Indian Boutique',
+      seoDescription: 'Premium Indian fashion designer studio offering ethnic wear, custom designer outfits, and designer jewellery.',
+      seoKeywords: 'designer studio, indian wear, wedding lehenga, custom outfits, designer jewellery, hyderabad fashion',
+      aboutSeoTitle: 'Our Heritage & Journey | AKAAR Studio',
+      aboutSeoDescription: 'Read the story of Ankita Sarkar, creative visionary behind AKAAR, and our commitment to weavers and craftsmanship.',
+      customStudioSeoTitle: 'Bespoke Custom Couture Room | AKAAR',
+      customStudioSeoDescription: 'Co-create your wedding lehenga or matching polki suites with our designers and karigars.'
+    };
+
+    let title = savedSettings.seoTitle;
+    let description = savedSettings.seoDescription;
+    let keywords = savedSettings.seoKeywords;
+
+    if (pathname === '/about') {
+      title = savedSettings.aboutSeoTitle || title;
+      description = savedSettings.aboutSeoDescription || description;
+    } else if (pathname === '/custom-studio') {
+      title = savedSettings.customStudioSeoTitle || title;
+      description = savedSettings.customStudioSeoDescription || description;
+    } else if (pathname === '/jewellery') {
+      title = `Fine Handcrafted Jewellery Room | ${savedSettings.storeName || 'AKAAR'}`;
+      description = `Discover 22k gold plated Kundan necklaces, Polki jhumkas and statement heirloom accessories.`;
+    } else if (pathname === '/collections') {
+      title = `Signature Couture Collections | ${savedSettings.storeName || 'AKAAR'}`;
+    }
+
+    document.title = title;
+
+    let metaDescription = document.querySelector('meta[name="description"]');
+    if (!metaDescription) {
+      metaDescription = document.createElement('meta');
+      metaDescription.name = 'description';
+      document.head.appendChild(metaDescription);
+    }
+    metaDescription.content = description;
+
+    let metaKeywords = document.querySelector('meta[name="keywords"]');
+    if (!metaKeywords) {
+      metaKeywords = document.createElement('meta');
+      metaKeywords.name = 'keywords';
+      document.head.appendChild(metaKeywords);
+    }
+    metaKeywords.content = keywords;
+  }, [pathname]);
+
+  return null;
+}
+
 export default function App() {
   return (
     <>
       <ScrollToTop />
+      <SEOUpdater />
       <Layout>
         <Routes>
           <Route path="/"                  element={<Home />} />

@@ -146,8 +146,7 @@
 /* ========== COLLECTIONS GRID ========== */
 .collections-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-template-rows: auto auto;
+  grid-template-columns: repeat(3, 1fr);
   gap: var(--space-md);
 }
 
@@ -158,13 +157,6 @@
   display: block;
   cursor: pointer;
   aspect-ratio: 3/4;
-}
-
-.collection-card--hero {
-  grid-column: 1 / 3;
-  grid-row: 1 / 2;
-  aspect-ratio: auto;
-  min-height: 420px;
 }
 
 .collection-card__img {
@@ -741,18 +733,11 @@
 }
 
 /* ========== RESPONSIVE ========== */
-@media (max-width: 1200px) {
+@media (max-width: 990px) {
   .collections-grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-sm);
   }
-  .collection-card--hero {
-    grid-column: 1 / -1;
-    aspect-ratio: 16/7;
-    min-height: unset;
-  }
-}
-
-@media (max-width: 990px) {
   .jewellery-highlights-grid {
     grid-template-columns: 1fr;
   }
@@ -782,8 +767,6 @@
 }
 
 @media (max-width: 768px) {
-  .collections-grid { grid-template-columns: 1fr 1fr; gap: var(--space-sm); }
-  .collection-card--hero { grid-column: 1 / -1; min-height: 220px; }
   .hero__arrow { display: none; }
   .cta-strip { padding: var(--space-3xl) 0; }
   .jewellery-highlight-products {

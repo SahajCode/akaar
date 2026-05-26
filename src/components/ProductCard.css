@@ -154,9 +154,9 @@
 }
 
 .product-card__price {
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: 1.1rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--charcoal);
 }
 

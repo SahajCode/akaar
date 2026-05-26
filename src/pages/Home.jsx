@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Shield, Ruler, MessageCircle, Lock, Star, ChevronLeft, ChevronRight, Sparkles, Compass } from 'lucide-react';
 import ProductCard from '../components/ProductCard';
-import { products, collections, blogs, formatPrice } from '../data/products';
+import { products, collections, blogs, formatPrice, siteTexts } from '../data/products';
 import './Home.css';
 
 /* ---- Intersection observer hook for scroll animations ---- */
@@ -30,6 +30,9 @@ function AnimatedSection({ children, className = '' }) {
 }
 
 export default function Home() {
+  const settings = JSON.parse(localStorage.getItem('akaar_settings')) || { whatsapp: '919063843137' };
+  const whatsappNum = settings.whatsapp || '919063843137';
+
   const newArrivals = products.filter(p => p.isNew).slice(0, 4);
   const jewelleryItems = products.filter(p => p.category === 'jewellery').slice(0, 2);
 
@@ -37,24 +40,24 @@ export default function Home() {
   const [heroSlide, setHeroSlide] = useState(0);
   const heroSlides = [
     {
-      image: '/hero-banner-1.png',
+      image: siteTexts.home.hero1Image || '/hero-banner-1.png',
       label: 'The Designer Studio',
-      heading: 'Shaped by\nDesign',
-      sub: 'A premium Indian fashion designer studio offering ethnic wear, custom designer outfits, and fine jewellery.',
+      heading: siteTexts.home.hero1Heading,
+      sub: siteTexts.home.hero1Sub,
       cta: { label: 'Explore Couture', href: '/products' },
     },
     {
-      image: '/product-jewellery-1.png',
+      image: siteTexts.home.hero2Image || '/product-jewellery-1.png',
       label: 'Designer Jewellery 2025',
-      heading: 'Royal\nOrnaments',
-      sub: 'Handcrafted in 22k gold plating, uncut polki diamonds, and precious emeralds.',
+      heading: siteTexts.home.hero2Heading,
+      sub: siteTexts.home.hero2Sub,
       cta: { label: 'Browse Jewellery', href: '/jewellery' },
     },
     {
-      image: '/about-artisan.png',
+      image: siteTexts.home.hero3Image || '/about-artisan.png',
       label: 'Couture Customizations',
-      heading: 'Artisan\nBespoke',
-      sub: 'Collaborate with our studio master designers to tailor your dream wedding ensemble.',
+      heading: siteTexts.home.hero3Heading,
+      sub: siteTexts.home.hero3Sub,
       cta: { label: 'Book Consultation', href: '/custom-studio' },
     },
   ];
@@ -66,6 +69,57 @@ export default function Home() {
 
   const prevSlide = () => setHeroSlide(s => (s - 1 + heroSlides.length) % heroSlides.length);
   const nextSlide = () => setHeroSlide(s => (s + 1) % heroSlides.length);
+
+  const mainCollections = siteTexts.mainCollections || [
+    {
+      id: 'sig',
+      name: 'Signature AKAAR Collection',
+      tagline: 'Handwoven heritage and bespoke tailoring',
+      image: '/hero-banner-1.png',
+      season: 'Signature Line',
+      link: '/products'
+    },
+    {
+      id: 'bridal',
+      name: 'Bridal Collection',
+      tagline: 'Ornate gold thread zardozi and raw silk vows',
+      image: '/product-lehenga.png',
+      season: 'Bridal Couture',
+      link: '/products?collection=bridal-couture'
+    },
+    {
+      id: 'jewel',
+      name: 'Designer Jewellery',
+      tagline: 'Artisanal 22k gold plated Kundan & Polki ornaments',
+      image: '/product-jewellery-1.png',
+      season: 'Fine Jewels',
+      link: '/jewellery'
+    },
+    {
+      id: 'lehenga',
+      name: 'Lehenga Collection',
+      tagline: 'Intricate gota patti and cutdana wedding ensembles',
+      image: '/collection-festive.png',
+      season: 'Festive Couture',
+      link: '/products?category=lehenga'
+    },
+    {
+      id: 'celeb',
+      name: 'Celebrity Inspired Collection',
+      tagline: 'Recreate iconic red carpet styles by Ankita Sarkar',
+      image: '/product-gown-1.png',
+      season: 'Studio Picks',
+      link: '/products?collection=celebrity-inspired'
+    },
+    {
+      id: 'everyday',
+      name: 'Everyday / Daily Wear Collection',
+      tagline: 'Ready-to-wear premium silk kurtas and palazzo sets',
+      image: '/collection-emerald.png',
+      season: 'Luxury Pret',
+      link: '/products?collection=luxury-pret'
+    }
+  ];
 
   return (
     <main className="home">
@@ -143,8 +197,8 @@ export default function Home() {
           <div className="container">
             <div className="section-header">
               <span className="label">Fresh Off the Loom</span>
-              <h2 className="heading-lg">New Designer Arrivals</h2>
-              <p className="body-lg">Discover our latest collection of hand-embellished couture and bespoke jewellery pieces.</p>
+              <h2 className="heading-lg">{siteTexts.home.arrivalsTitle}</h2>
+              <p className="body-lg">{siteTexts.home.arrivalsSub}</p>
             </div>
 
             <div className="grid-4">
@@ -164,20 +218,20 @@ export default function Home() {
 
       {/* ========== SECTION 2: SIGNATURE AKAAR COLLECTIONS ========== */}
       <AnimatedSection>
-        <section className="section home-collections home-products--alt">
+        <section className="section home-collections home-products--alt authentic-texture">
           <div className="container">
             <div className="section-header">
               <span className="label">The Studio Lines</span>
-              <h2 className="heading-lg">Signature AKAAR Collections</h2>
-              <p className="body-lg">From bridal grandeur to modern coordinates — discover curated aesthetics wreathed in tradition.</p>
+              <h2 className="heading-lg">{siteTexts.home.collectionsTitle}</h2>
+              <p className="body-lg">{siteTexts.home.collectionsSub}</p>
             </div>
 
             <div className="collections-grid">
-              {collections.map((col, i) => (
+              {mainCollections.map((col) => (
                 <Link
-                  to={`/products?collection=${col.slug}`}
+                  to={col.link}
                   key={col.id}
-                  className={`collection-card ${i === 0 ? 'collection-card--hero' : ''}`}
+                  className="collection-card"
                 >
                   <img src={col.image} alt={col.name} className="collection-card__img" loading="lazy" />
                   <div className="collection-card__overlay" />
@@ -198,9 +252,9 @@ export default function Home() {
 
       {/* ========== SECTION 3: FESTIVE & BRIDAL EDIT ========== */}
       <AnimatedSection>
-        <section className="festive-banner">
+        <section className="festive-banner zari-trim">
           <div className="festive-banner__img-wrap">
-            <img src="/collection-festive.png" alt="Festive & Bridal Edit" className="festive-banner__img" loading="lazy" />
+            <img src={siteTexts.home.festiveImage || '/collection-festive.png'} alt={siteTexts.home.festiveTitle} className="festive-banner__img" loading="lazy" />
             <div className="festive-banner__overlay" />
           </div>
           <div className="festive-banner__content">
@@ -208,11 +262,11 @@ export default function Home() {
               <div className="ornament-diamond" />
             </div>
             <span className="label">Couture Edit</span>
-            <h2 className="heading-lg mt-sm">Festive & Bridal Edit</h2>
+            <h2 className="heading-lg mt-sm">{siteTexts.home.festiveTitle}</h2>
             <p className="body-lg mt-md">
-              A celebration of royal embroideries, raw hand-spun silks, and elaborate zardozi craft. Curated for the modern bride and family celebrations.
+              {siteTexts.home.festiveDesc}
             </p>
-            <Link to="/products?collection=bridal" className="btn btn-gold btn-lg mt-xl">
+            <Link to="/products?collection=bridal-couture" className="btn btn-gold btn-lg mt-xl">
               Explore Bridal Lookbook <ArrowRight size={16} />
             </Link>
           </div>
@@ -221,23 +275,23 @@ export default function Home() {
 
       {/* ========== SECTION 4: DESIGNER JEWELLERY ========== */}
       <AnimatedSection>
-        <section className="section home-jewellery home-products--alt">
+        <section className="section home-jewellery home-products--alt authentic-texture">
           <div className="container">
             <div className="section-header">
               <span className="label">The Jewel Gallery</span>
-              <h2 className="heading-lg">Designer Jewellery</h2>
-              <p className="body-lg">Complement your couture. Explore premium hand-carved Kundan chokers, Polki jhumkas, and royal ornaments.</p>
+              <h2 className="heading-lg">{siteTexts.home.jewelleryTitle || 'Designer Jewellery'}</h2>
+              <p className="body-lg">{siteTexts.home.jewellerySub || 'Complement your couture. Explore premium hand-carved Kundan chokers, Polki jhumkas, and royal ornaments.'}</p>
             </div>
 
             <div className="jewellery-highlights-grid">
               <div className="jewellery-highlight-banner">
                 <div className="jewellery-highlight-banner__img-wrap">
-                  <img src="/product-jewellery-1.png" alt="Bespoke Jewellery Showcase" className="jewellery-highlight-banner__img" />
+                  <img src={siteTexts.home.jewelleryBannerImage || '/product-jewellery-1.png'} alt="Bespoke Jewellery Showcase" className="jewellery-highlight-banner__img" />
                   <div className="jewellery-highlight-banner__overlay" />
                 </div>
                 <div className="jewellery-highlight-banner__content">
-                  <h3 className="heading-md">22k Gold Kundan & Polki</h3>
-                  <p className="body-sm mt-sm">Each piece is handcrafted using antique filigree work, teardrop emeralds, and fine meenakari. Created to elevate standard bridal ensembles.</p>
+                  <h3 className="heading-md">{siteTexts.home.jewelleryBannerTitle || '22k Gold Kundan & Polki'}</h3>
+                  <p className="body-sm mt-sm">{siteTexts.home.jewelleryBannerDesc || 'Each piece is handcrafted using antique filigree work, teardrop emeralds, and fine meenakari. Created to elevate standard bridal ensembles.'}</p>
                   <Link to="/jewellery" className="btn btn-gold btn-sm mt-md">Visit Jewel Room</Link>
                 </div>
               </div>
@@ -262,12 +316,12 @@ export default function Home() {
 
       {/* ========== SECTION 5: COMPLETE THE LOOK ========== */}
       <AnimatedSection>
-        <section className="section complete-look-section">
+        <section className="section complete-look-section authentic-texture">
           <div className="container">
             <div className="section-header text-center">
               <span className="label">Stylist Pairings</span>
-              <h2 className="heading-lg">Complete the Look</h2>
-              <p className="body-lg max-w-600">Discover styling coordination. Our studio stylists align fine jewellery with matching couture for harmonious bridal and sangeet looks.</p>
+              <h2 className="heading-lg">{siteTexts.home.completeLookTitle || 'Complete the Look'}</h2>
+              <p className="body-lg max-w-600">{siteTexts.home.completeLookSub || 'Discover styling coordination. Our studio stylists align fine jewellery with matching couture for harmonious bridal and sangeet looks.'}</p>
             </div>
 
             <div className="complete-look-layout mt-xl">
@@ -283,14 +337,12 @@ export default function Home() {
               </div>
 
               {/* Stylist Card */}
-              <div className="stylist-card">
+              <div className="stylist-card gold-double-border">
                 <div className="stylist-card__icon"><Sparkles size={24} /></div>
                 <h3 className="heading-sm mt-sm font-primary">Stylist's Note</h3>
                 <div className="stylist-card__line"></div>
-                <p className="body-sm mt-md">
-                  "Contrast the pristine ivory silk of the <strong>Zardozi Bridal Lehenga</strong> with the rich forest green drops of our <strong>Royal Kundan Choker Set</strong>. The champagne gold base plating of the jewellery mirrors the intricate, hand-stitched zardozi gold threads, crafting a coordinated heritage statement."
-                </p>
-                <a href="https://wa.me/919063843137?text=Hi%20AKAAR!%20I%20would%20like%20to%20enquire%20about%20the%20Ivory%20Lehenga%20and%20Kundan%20Choker%20look." 
+                <p className="body-sm mt-md" dangerouslySetInnerHTML={{ __html: siteTexts.home.completeLookStylistNote }} />
+                <a href={`https://wa.me/${whatsappNum}?text=${encodeURIComponent('Hi AKAAR! I would like to enquire about the Ivory Lehenga and Kundan Choker look.')}`} 
                    target="_blank" rel="noopener noreferrer" className="btn btn-gold btn-sm mt-lg">
                   Enquire this Look
                 </a>
@@ -313,11 +365,11 @@ export default function Home() {
 
       {/* ========== SECTION 6: CUSTOM STUDIO ========== */}
       <AnimatedSection>
-        <section className="about-strip section home-products--alt">
+        <section className="about-strip section home-products--alt authentic-texture">
           <div className="container">
             <div className="about-strip__grid">
-              <div className="about-strip__img-wrap">
-                <img src="/about-artisan.png" alt="AKAAR studio master designer drafting" className="about-strip__img" loading="lazy" />
+              <div className="about-strip__img-wrap gold-double-border">
+                <img src={siteTexts.home.customImage || '/about-artisan.png'} alt="AKAAR studio master designer drafting" className="about-strip__img" loading="lazy" />
                 <div className="about-strip__img-badge">
                   <span className="about-strip__badge-number">100%</span>
                   <span className="about-strip__badge-text">Bespoke Couture</span>
@@ -325,15 +377,15 @@ export default function Home() {
               </div>
               <div className="about-strip__content">
                 <span className="label">Custom Studio</span>
-                <h2 className="heading-lg mt-sm">Step Into Our Bespoke Couture Room</h2>
+                <h2 className="heading-lg mt-sm">{siteTexts.home.customTitle || 'Step Into Our Bespoke Couture Room'}</h2>
                 <div className="ornament mt-md mb-md">
                   <div className="ornament-diamond" />
                 </div>
                 <p className="body-lg">
-                  AKAAR Couture functions as a collaborative design studio. If you are looking for a completely custom wedding lehenga, specific necklines on anarkalis, or matching jewellery suites, our studio stylists and karigars will build it for you.
+                  {siteTexts.home.customDesc1 || 'AKAAR Couture functions as a collaborative design studio. If you are looking for a completely custom wedding lehenga, specific necklines on anarkalis, or matching jewellery suites, our studio stylists and karigars will build it for you.'}
                 </p>
                 <p className="body-lg mt-md">
-                  Submit your outfit sketches, color preferences, and target date. We manage everything from textile sourcing to patterns and hand-embroidery.
+                  {siteTexts.home.customDesc2 || 'Submit your outfit sketches, color preferences, and target date. We manage everything from textile sourcing to patterns and hand-embroidery.'}
                 </p>
                 <Link to="/custom-studio" className="btn btn-gold btn-lg mt-xl">
                   Explore Custom Couture <ArrowRight size={16} />
@@ -350,8 +402,8 @@ export default function Home() {
           <div className="container">
             <div className="section-header">
               <span className="label">Style Insights</span>
-              <h2 className="heading-lg">The Styling Journal</h2>
-              <p className="body-lg">Artisanal guides, styling coordination rules, and designer insights from our studio editors.</p>
+              <h2 className="heading-lg">{siteTexts.home.journalTitle || 'The Styling Journal'}</h2>
+              <p className="body-lg">{siteTexts.home.journalSub || 'Artisanal guides, styling coordination rules, and designer insights from our studio editors.'}</p>
             </div>
 
             <div className="grid-3">
@@ -384,21 +436,21 @@ export default function Home() {
 
       {/* ========== SECTION 8: CUSTOMER LOOKS ========== */}
       <AnimatedSection>
-        <section className="insta-strip section--sm home-products--alt">
+        <section className="insta-strip section--sm home-products--alt authentic-texture">
           <div className="container">
             <div className="section-header">
               <span className="label">Studio Patrons</span>
-              <h2 className="heading-md">Patron & Customer Looks</h2>
-              <p className="body-lg">Real brides, statement celebrations. Discover how our patrons styled AKAAR outfits and jewellery.</p>
+              <h2 className="heading-md">{siteTexts.home.patronsTitle || 'Patron & Customer Looks'}</h2>
+              <p className="body-lg">{siteTexts.home.patronsSub || 'Real brides, statement celebrations. Discover how our patrons styled AKAAR outfits and jewellery.'}</p>
             </div>
             <div className="insta-grid">
               {[
-                '/product-lehenga.png',
-                '/product-jewellery-1.png',
-                '/collection-festive.png',
-                '/product-jewellery-2.png',
-                '/collection-emerald.png',
-                '/product-gown-1.png',
+                siteTexts.home.patronImage1 || '/product-lehenga.png',
+                siteTexts.home.patronImage2 || '/product-jewellery-1.png',
+                siteTexts.home.patronImage3 || '/collection-festive.png',
+                siteTexts.home.patronImage4 || '/product-jewellery-2.png',
+                siteTexts.home.patronImage5 || '/collection-emerald.png',
+                siteTexts.home.patronImage6 || '/product-gown-1.png',
               ].map((img, i) => (
                 <div key={i} className="insta-item">
                   <img src={img} alt={`Patron look ${i + 1}`} className="insta-item__img" loading="lazy" />
@@ -413,15 +465,15 @@ export default function Home() {
       </AnimatedSection>
 
       {/* ========== CTA STRIP ========== */}
-      <section className="cta-strip">
+      <section className="cta-strip zari-trim">
         <div className="container text-center">
           <div className="ornament mb-xl">
             <div className="ornament-diamond" />
           </div>
-          <h2 className="heading-lg">Co-Create Your Dream Ensemble</h2>
-          <p className="body-lg mt-md">Connect directly with our head of design for sizing guidelines, jewellery pairings, and bespoke sketch designs.</p>
+          <h2 className="heading-lg">{siteTexts.home.ctaTitle}</h2>
+          <p className="body-lg mt-md">{siteTexts.home.ctaSub}</p>
           <div className="cta-strip__btns mt-xl">
-            <a href="https://wa.me/919063843137?text=Hi%20AKAAR!%20I%20would%20like%20to%20schedule%20a%20design%20consultation."
+            <a href={`https://wa.me/${whatsappNum}?text=${encodeURIComponent('Hi AKAAR! I would like to schedule a design consultation.')}`}
                className="btn btn-whatsapp btn-lg"
                target="_blank" rel="noopener noreferrer">
               <MessageCircle size={18} /> Schedule Design Consultation

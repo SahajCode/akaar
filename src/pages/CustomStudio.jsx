@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Sparkles, Compass, Scissors, Award, MessageCircle } from 'lucide-react';
+import { Compass, Scissors, Award, MessageCircle, CheckCircle, Sparkles } from 'lucide-react';
+import { siteTexts } from '../data/products';
 import './CustomStudio.css';
 
 export default function CustomStudio() {
@@ -35,56 +36,83 @@ export default function CustomStudio() {
     window.open(waLink, '_blank');
   };
 
+  const handleScrollToForm = () => {
+    document.getElementById('booking-form')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   const steps = [
     {
-      icon: <Compass size={32} />,
-      title: '1. Inspiration & Design Consultation',
-      desc: 'Collaborate with our designers via virtual or in-person sessions to share your inspiration, references, and sketch out initial silhouettes.'
+      icon: <MessageCircle size={28} />,
+      title: siteTexts.customStudio.step1Title,
+      desc: siteTexts.customStudio.step1Desc
     },
     {
-      icon: <Scissors size={32} />,
-      title: '2. Precision Tailoring & Fit Assessment',
-      desc: 'Get precise measurements guided by our master pattern makers. We offer standard virtual guidance to guarantee a flawless, bespoke fit.'
+      icon: <Compass size={28} />,
+      title: siteTexts.customStudio.step2Title,
+      desc: siteTexts.customStudio.step2Desc
     },
     {
-      icon: <Sparkles size={32} />,
-      title: '3. Textile & Embroidery Selection',
-      desc: 'Browse handloom silks from Varanasi, organic block prints from Jaipur, and choose hand-embroidery styles like Zardozi, Gota Patti, or Chikankari.'
+      icon: <Scissors size={28} />,
+      title: siteTexts.customStudio.step3Title,
+      desc: siteTexts.customStudio.step3Desc
     },
     {
-      icon: <Award size={32} />,
-      title: '4. Couture Handcrafting & Fitting',
-      desc: 'Our senior karigars spend 60 to 120 hours meticulously embroidery-crafting and hand-stitching your ensemble, followed by rigorous quality checks.'
+      icon: <Award size={28} />,
+      title: siteTexts.customStudio.step4Title,
+      desc: siteTexts.customStudio.step4Desc
     }
+  ];
+
+  const creations = [
+    { title: 'Bridal Outfits', desc: 'Heavy wedding lehengas, bridal silk sarees, and handcrafted dupattas.', image: '/product-lehenga.png' },
+    { title: 'Lehengas', desc: 'Festive, sangeet, and reception lehengas wreathed in classic embroidery.', image: '/collection-festive.png' },
+    { title: 'Sarees', desc: 'Handwoven Banarasi silk, organza, and pre-draped contemporary designer sarees.', image: '/product-saree.png' },
+    { title: 'Indo-Western Looks', desc: 'Asymmetric satin drapes, capes, dhoti pants, and modern luxury coordinates.', image: '/product-indowestern-1.png' },
+    { title: 'Designer Jewellery Pairing', desc: 'Coordinated Kundan chokers and Polki jhumkas styled specifically for your outfit.', image: '/product-jewellery-1.png' },
+    { title: 'Celebrity-Inspired Looks', desc: 'Recreated red-carpet coordinates custom-fitted to your direct measurements.', image: '/product-gown-1.png' }
+  ];
+
+  const valueProps = [
+    { title: 'Personalized Design', desc: 'Every line is customized to your unique posture, comfort, and ceremony theme.' },
+    { title: 'Premium Fabrics', desc: 'Sourced from heritage Indian weaving clusters — Banarasi silks, Chanderi, and organzas.' },
+    { title: 'Handcrafted Detailing', desc: 'Stitched by master craftsmen using zardozi, gota patti, dabka, and delicate beadwork.' },
+    { title: 'Styling Guidance', desc: 'Complete coordinate consulting including color contrast, draping style, and hair themes.' },
+    { title: 'Outfit + Jewellery Coordination', desc: 'We co-design your look so the embroidery gold matches the jewelry tone.' }
   ];
 
   return (
     <div className="custom-studio-page">
-      {/* Editorial Banner */}
-      <section className="studio-hero">
+      {/* Editorial Hero */}
+      <section 
+        className="studio-hero zari-trim"
+        style={siteTexts.customStudio.heroImage ? { backgroundImage: `url(${siteTexts.customStudio.heroImage})` } : {}}
+      >
         <div className="studio-hero__overlay" />
         <div className="studio-hero__content container">
           <span className="label">Bespoke Couture</span>
-          <h1 className="heading-xl">AKAAR Custom Designer Studio</h1>
+          <h1 className="heading-xl">{siteTexts.customStudio.heroTitle}</h1>
           <p className="body-lg">
-            Where your dream outfit takes form. We translate your style visions into wearable art, crafted by India's finest artisans.
+            {siteTexts.customStudio.heroSub}
           </p>
+          <button onClick={handleScrollToForm} className="btn btn-gold btn-lg mt-xl">
+            Book a Design Consultation
+          </button>
         </div>
       </section>
 
-      {/* The Bespoke Process */}
+      {/* How It Works */}
       <section className="section studio-process container">
         <div className="section-header text-center">
           <span className="label">The Journey</span>
-          <h2 className="heading-lg">Crafting Your Masterpiece</h2>
+          <h2 className="heading-lg">How It Works</h2>
           <p className="body-lg max-w-600">
-            From initial sketch to the final fitting, discover the meticulous steps we take to ensure your custom studio design fits you flawlessly.
+            From your initial sketch to the final fitting, discover the meticulous steps we take to co-create your custom ensemble.
           </p>
         </div>
 
         <div className="process-grid mt-xl">
           {steps.map((s, idx) => (
-            <div key={idx} className="process-step-card">
+            <div key={idx} className="process-step-card gold-double-border">
               <div className="process-step-card__icon-wrap">
                 {s.icon}
               </div>
@@ -95,25 +123,96 @@ export default function CustomStudio() {
         </div>
       </section>
 
-      {/* Booking Form Block */}
-      <section className="section studio-form-section">
+      {/* What We Create */}
+      <section className="section studio-creations home-products--alt authentic-texture">
+        <div className="container">
+          <div className="section-header text-center">
+            <span className="label">Couture Curation</span>
+            <h2 className="heading-lg">{siteTexts.customStudio.creationsTitle}</h2>
+            <p className="body-lg max-w-600">
+              {siteTexts.customStudio.creationsSub}
+            </p>
+          </div>
+
+          <div className="creations-grid mt-xl">
+            {creations.map((c, idx) => (
+              <div key={idx} className="creation-card">
+                <div className="creation-card__img-wrap">
+                  <img src={c.image} alt={c.title} className="creation-card__img" loading="lazy" />
+                  <div className="creation-card__overlay" />
+                </div>
+                <div className="creation-card__info">
+                  <h3 className="heading-xs font-primary">{c.title}</h3>
+                  <p className="body-sm mt-xs">{c.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Why Choose AKAAR */}
+      <section className="section studio-why-choose container">
+        <div className="section-header text-center">
+          <span className="label">Our Commitment</span>
+          <h2 className="heading-lg">{siteTexts.customStudio.whyChooseTitle}</h2>
+          <p className="body-lg max-w-600">
+            {siteTexts.customStudio.whyChooseSub}
+          </p>
+        </div>
+
+        <div className="why-choose-layout mt-xl">
+          <div className="why-choose-list">
+            {valueProps.map((vp, idx) => (
+              <div key={idx} className="why-choose-item">
+                <div className="why-choose-item__icon">
+                  <CheckCircle size={20} />
+                </div>
+                <div className="why-choose-item__text">
+                  <h3 className="heading-xs">{vp.title}</h3>
+                  <p className="body-sm mt-xs">{vp.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          
+          <div className="why-choose-visual gold-double-border">
+            <img src={siteTexts.customStudio.whyChooseImage || '/about-artisan.png'} alt="Karigars handcrafting embroidery" className="why-choose-visual__img" />
+            <div className="why-choose-visual__badge">
+              <Sparkles size={16} />
+              <span>100% Hand-Tailored</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Consultation Form CTA */}
+      <section id="booking-form" className="section studio-form-section home-products--alt authentic-texture">
         <div className="container">
           <div className="studio-form-grid">
             <div className="studio-form-info">
               <span className="label">Reserve a Consultation</span>
-              <h2 className="heading-lg mt-sm">Begin Your Custom Creation</h2>
+              <h2 className="heading-lg mt-sm">{siteTexts.customStudio.formTitle}</h2>
               <p className="body-lg mt-md">
-                Complete the design brief below. Once submitted, it will compile your specifications and start a WhatsApp conversation with our studio styling head.
+                {siteTexts.customStudio.formDesc}
               </p>
+              
+              <div className="studio-visit-info mt-xl">
+                <h4 className="heading-xs font-primary" style={{color: 'var(--maroon)'}}>Studio Visit Option</h4>
+                <p className="body-sm mt-xs">
+                  We welcome patrons for in-person appointments at our designer studio. Let us know in your notes if you would like to schedule a physical visit.
+                </p>
+              </div>
+
               <div className="studio-form-notes mt-xl">
                 <div className="note-item">
-                  <strong>Consultation Fee:</strong> Complimentary for initial sketches.
+                  <strong>Consultation Fee:</strong> Complimentary initial design sketches.
                 </div>
                 <div className="note-item mt-sm">
                   <strong>Timeline:</strong> Custom outfits require 4 to 8 weeks depending on embroidery complexity.
                 </div>
                 <div className="note-item mt-sm">
-                  <strong>Global Shipping:</strong> Secured luxury shipping worldwide with insured tracking.
+                  <strong>Global Shipping:</strong> Insured luxury shipping worldwide.
                 </div>
               </div>
             </div>
@@ -144,7 +243,7 @@ export default function CustomStudio() {
                     value={formData.phone}
                     onChange={handleChange}
                     className="form-input"
-                    placeholder="e.g. +91 98765 43210"
+                    placeholder="e.g. +91 90638 43137"
                   />
                 </div>
 

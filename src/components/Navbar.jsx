@@ -50,6 +50,24 @@ export default function Navbar() {
     }
   };
 
+  const handleLogoClick = (e) => {
+    e.preventDefault();
+    if (location.pathname === '/') {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    } else {
+      navigate('/');
+      setTimeout(() => {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      }, 50);
+    }
+  };
+
   const navClass = [
     'navbar',
     isHome && !scrolled ? 'navbar--transparent' : 'navbar--solid',
@@ -62,95 +80,101 @@ export default function Navbar() {
     scrolled ? 'header-container--scrolled' : '',
   ].filter(Boolean).join(' ');
 
+  const settings = typeof window !== 'undefined' && localStorage.getItem('akaar_settings')
+    ? JSON.parse(localStorage.getItem('akaar_settings'))
+    : { shippingThreshold: '5000' };
+  
+  const thresholdVal = Number(settings.shippingThreshold || '5000').toLocaleString('en-IN');
+
   return (
     <>
       <div className={containerClass}>
         {/* Announcement bar */}
         <div className="announcement-bar">
-          <p>✦ Free Shipping on Orders Above ₹5,000 &nbsp;|&nbsp; Custom Sizes Available &nbsp;|&nbsp; WhatsApp Us for Styling Help ✦</p>
+          <p>✦ Free Shipping on Orders Above ₹{thresholdVal} &nbsp;|&nbsp; Custom Sizes Available &nbsp;|&nbsp; WhatsApp Us for Styling Help ✦</p>
         </div>
 
         <header className={navClass}>
-        <div className="navbar__inner container--wide">
+          <div className="navbar__inner container--wide">
 
-          {/* Left Nav */}
-          <nav className="navbar__links navbar__links--left" aria-label="Primary navigation">
-            {navLinks.slice(0, 3).map(link => (
-              <Link
-                key={link.href}
-                to={link.href}
-                className={`navbar__link ${location.pathname === link.href ? 'navbar__link--active' : ''}`}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
+            {/* Left Nav */}
+            <nav className="navbar__links navbar__links--left" aria-label="Primary navigation">
+              {navLinks.slice(0, 3).map(link => (
+                <Link
+                  key={link.href}
+                  to={link.href}
+                  className={`navbar__link ${location.pathname === link.href ? 'navbar__link--active' : ''}`}
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
 
-          {/* Logo */}
-          <Link to="/" className="navbar__logo" aria-label="AKAAR home">
-            <span className="navbar__logo-text">AKAAR</span>
-            <span className="navbar__logo-tagline">आकार</span>
-          </Link>
-
-          {/* Right Nav */}
-          <nav className="navbar__links navbar__links--right" aria-label="Secondary navigation">
-            {navLinks.slice(3).map(link => (
-              <Link
-                key={link.href}
-                to={link.href}
-                className={`navbar__link ${location.pathname === link.href ? 'navbar__link--active' : ''}`}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
-
-          {/* Icons */}
-          <div className="navbar__icons">
-            <button
-              className="navbar__icon-btn"
-              onClick={() => setSearchOpen(s => !s)}
-              aria-label="Search"
-            >
-              <Search size={20} />
-            </button>
-            <Link to="/wishlist" className="navbar__icon-btn" aria-label="Wishlist">
-              <Heart size={20} />
+            {/* Logo */}
+            <Link to="/" className="navbar__logo" onClick={handleLogoClick} aria-label="AKAAR home">
+              <span className="navbar__logo-text">AKAAR</span>
+              <span className="navbar__logo-tagline">आकार</span>
             </Link>
-            <Link to="/cart" className="navbar__icon-btn" aria-label="Cart">
-              <ShoppingBag size={20} />
-              <span className="navbar__cart-count">0</span>
-            </Link>
-            <button
-              className="navbar__icon-btn navbar__hamburger"
-              onClick={() => setMenuOpen(m => !m)}
-              aria-label="Menu"
-            >
-              {menuOpen ? <X size={22} /> : <Menu size={22} />}
-            </button>
-          </div>
-        </div>
 
-        {/* Search overlay */}
-        {searchOpen && (
-          <div className="search-overlay">
-            <form onSubmit={handleSearch} className="search-form">
-              <Search size={20} className="search-icon" />
-              <input
-                ref={searchRef}
-                type="text"
-                value={searchQuery}
-                onChange={e => setSearchQuery(e.target.value)}
-                placeholder="Search for lehengas, sarees, jewellery…"
-                className="search-input"
-              />
-              <button type="button" onClick={() => setSearchOpen(false)} className="search-close">
-                <X size={20} />
+            {/* Right Nav */}
+            <nav className="navbar__links navbar__links--right" aria-label="Secondary navigation">
+              {navLinks.slice(3).map(link => (
+                <Link
+                  key={link.href}
+                  to={link.href}
+                  className={`navbar__link ${location.pathname === link.href ? 'navbar__link--active' : ''}`}
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+
+            {/* Icons */}
+            <div className="navbar__icons">
+              <button
+                className="navbar__icon-btn"
+                onClick={() => setSearchOpen(s => !s)}
+                aria-label="Search"
+              >
+                <Search size={20} />
               </button>
-            </form>
+              <Link to="/wishlist" className="navbar__icon-btn" aria-label="Wishlist">
+                <Heart size={20} />
+              </Link>
+              <Link to="/cart" className="navbar__icon-btn" aria-label="Cart">
+                <ShoppingBag size={20} />
+                <span className="navbar__cart-count">0</span>
+              </Link>
+              <button
+                className="navbar__icon-btn navbar__hamburger"
+                onClick={() => setMenuOpen(m => !m)}
+                aria-label="Menu"
+              >
+                {menuOpen ? <X size={22} /> : <Menu size={22} />}
+              </button>
+            </div>
           </div>
-        )}
-      </header>
+
+          {/* Search overlay */}
+          {searchOpen && (
+            <div className="search-overlay">
+              <form onSubmit={handleSearch} className="search-form">
+                <Search size={20} className="search-icon" />
+                <input
+                  ref={searchRef}
+                  type="text"
+                  value={searchQuery}
+                  onChange={e => setSearchQuery(e.target.value)}
+                  placeholder="Search for lehengas, sarees, jewellery…"
+                  className="search-input"
+                />
+                <button type="button" onClick={() => setSearchOpen(false)} className="search-close">
+                  <X size={20} />
+                </button>
+              </form>
+            </div>
+          )}
+        </header>
       </div>
 
       {/* Mobile menu drawer */}
@@ -158,8 +182,11 @@ export default function Navbar() {
         <div className="mobile-menu__overlay" onClick={() => setMenuOpen(false)} />
         <nav className="mobile-menu__drawer">
           <div className="mobile-menu__header">
-            <span className="navbar__logo-text">AKAAR</span>
-            <button onClick={() => setMenuOpen(false)}><X size={24} /></button>
+            <Link to="/" onClick={(e) => { handleLogoClick(e); setMenuOpen(false); }} className="navbar__logo" style={{ textDecoration: 'none', display: 'flex', flexDirection: 'column' }}>
+              <span className="navbar__logo-text">AKAAR</span>
+              <span className="navbar__logo-tagline" style={{ display: 'block', fontSize: '0.6rem', textAlign: 'center', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--gold)' }}>आकार</span>
+            </Link>
+            <button onClick={() => setMenuOpen(false)} aria-label="Close menu"><X size={24} /></button>
           </div>
 
           <div className="mobile-menu__search">
